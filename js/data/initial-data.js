@@ -163,46 +163,111 @@ export const INITIAL_DATA = {
       category: "Space Systems",
       subcategory: "Propulsion",
       year: "2026",
-      status: "Ground Prototype Testing",
+      status: "Ground Electrolyzer Tested · Patent Granted",
       statusType: "active",
       featured: true,
       heroImage: "assets/images/water_propulsion.jpg",
-      shortDescription: "An experimental propulsion concept exploring water electrolysis and the use of generated gases as a potential spacecraft propulsion architecture.",
-      leadQuote: "Investigating safe, non-toxic, green spacecraft propulsion by utilizing on-demand water electrolysis for impulse generation.",
-      overview: "Traditional satellite chemical propellants like hydrazine are highly toxic, expensive to handle, and subject to severe launch range safety restrictions. This experimental ground-use prototype explores using distilled water as an inert, high-density propellant that is split into H2 and O2 gases on demand.",
+      shortDescription: "A membrane-free water electrolysis propulsion concept that spins the water storage chamber to create artificial gravity for microgravity bubble separation—backed by a granted patent (473721-001) and ground electrolysis testing.",
+      leadQuote: "Using centrifugal artificial gravity and space vacuum negative pressure to separate and extract electrolysis gases from water without a PEM membrane.",
+      overview: "Traditional satellite chemical propellants like hydrazine are toxic, hazardous to handle, and heavily restricted for rideshare launches. This project explores a membrane-free (non-PEM) water electrolysis propulsion architecture: spinning the entire water chamber simulates gravity to separate generated H2 and O2 bubbles away from outer electrodes toward an inner extraction core, where controlled space-vacuum negative pressure feeds the gases to a thruster.",
       
       story: {
-        problem: "Small satellites need orbital maneuvering capabilities (collision avoidance, orbit raising, deorbiting) but cannot afford hazardous propellant logistics or pressurized toxic tanks that threaten primary rideshare payloads.",
-        idea: "Store propellant as unpressurized, zero-hazard liquid water. Generate stoichiometric hydrogen and oxygen via high-efficiency pulsed PEM electrolysis, store gases in micro-accumulator plenums, and combust/expand through a ceramic micro-nozzle.",
-        engineering: "The test rig incorporates a titanium-mesh electrolysis cell, solid polymer electrolyte membrane (PEM), micro-solenoid pulse valves, optical gas bubble sensors, and an embedded microcontroller managing closed-loop pressure regulation up to 4.5 bar.",
-        design: "Transparent borosilicate glass inspection ports allow optical diagnostic tracking of gas phase separation at the electrode interfaces. 316L stainless steel micro-tubing and Swagelok instrumentation fittings ensure leak-tight gas containment.",
-        building: "Assembled on a precision optical breadboard with calibrated digital pressure transducers, power supply monitoring current density, and an exhaust thrust measurement load cell rig.",
-        testing: "Characterized electrolysis rate versus input power, gas generation purity, bubble management under normal gravity, and ignition pulse repeatability in open atmospheric test bench conditions.",
-        whatFailed: "Early electrode configurations suffered from bubble coalescing and retention on electrode surfaces, causing resistive power spikes. Standard elastomers degraded rapidly in presence of nascent oxygen.",
-        whatChanged: "Switched to textured titanium mesh with platinum-group electrocatalyst and fluoropolymer Viton seals, doubling gas conversion efficiency while maintaining seal integrity.",
-        currentStatus: "Ground-use laboratory research prototype. Not currently vacuum-compatible, microgravity-compatible or flight-ready.",
-        whatsNext: "Development of microgravity phase separation membrane architectures and high-vacuum micro-thrust stand testing."
+        problem: `Small satellites need safe, non-toxic orbital maneuvering capabilities instead of hazardous propellants like hydrazine. Water electrolysis is a compelling green alternative, but in orbital microgravity there is no natural buoyancy—gas bubbles cling to the electrode surfaces instead of rising, blocking further electrolysis and making reliable gas-liquid separation difficult without expensive, complex PEM membranes.`,
+
+        idea: `<p>Instead of relying on a PEM membrane, the patented thruster concept (<strong>Patent Granted: 473721-001</strong>) spins the complete water storage chamber to simulate gravity via centrifugal force.</p>
+        <ul>
+          <li><strong>Centrifugal Phase Separation:</strong> Spinning forces denser liquid water outward against the outer circumference, where conductive electrode plates are mounted inside the chamber.</li>
+          <li><strong>Inner Gas Accumulation:</strong> Lighter H₂ and O₂ gas bubbles generated at the outer wall migrate inward and collect cleanly along the inner circumference.</li>
+          <li><strong>Vacuum-Assisted Extraction:</strong> Using controlled negative pressure created by the vacuum of space itself, accumulated gases are drawn through central extraction tubes directly toward the thruster stage.</li>
+        </ul>`,
+
+        engineering: `<p>The patented rotary architecture integrates the propellant tank, outer conductive electrode plates, spinning water chamber, inner extraction hub, and coaxial bell nozzle into a single compact unit supported between roller-bearing plates.</p>
+        <p>To study the core electrolysis process on the ground before building a full spinning thruster, I built a membrane-free (non-PEM) multi-cell benchtop electrolyzer using saltwater electrolyte, dual pneumatic gas-collection manifolds, and a custom wireless relay controller driven by an ESP32 paired with a PS5 DualSense controller over Bluetooth.</p>
+        <figure class="chapter-media-frame" style="margin-top: 1.75rem;">
+          <div class="project-img-frame" style="cursor: zoom-in;" data-img-zoom="assets/images/Water Propulsion/thruster-cad.jpeg">
+            <img src="assets/images/Water Propulsion/thruster-cad.jpeg" alt="CAD side view of the patented rotary water-based electrolytic thruster" loading="lazy" />
+          </div>
+          <figcaption style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); margin-top: 0.75rem;">
+            Thruster CAD — Patented rotary water storage chamber, perimeter roller supports, upper extraction manifold, and coaxial nozzle
+          </figcaption>
+        </figure>`,
+
+        design: `<p>The rotary storage chamber sub-assembly was designed in CAD and fabricated using 3D-printed cylindrical housing sections sealed with rubber O-rings, an outer metallic conductive ring, and an internal central core featuring radial gas-extraction holes around the inner circumference.</p>
+        <p>Note: The propulsion/thruster stage itself (nozzle sizing, combustion/expansion calculations, and thrust verification) has not yet been calculated or tested—current engineering work focuses on validating membrane-free electrolysis behavior and chamber fabrication.</p>
+        <figure class="chapter-media-frame" style="margin-top: 1.75rem;">
+          <div class="project-img-frame" style="cursor: zoom-in;" data-img-zoom="assets/images/Water Propulsion/spinning-storage-chamber.jpeg">
+            <img src="assets/images/Water Propulsion/spinning-storage-chamber.jpeg" alt="3D-printed spinning storage chamber sub-assembly with outer conductive ring and inner gas-extraction ports" loading="lazy" />
+          </div>
+          <figcaption style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); margin-top: 0.75rem;">
+            Spinning Storage Chamber — Early physical sub-assembly showing O-ring sealed 3D-printed body, outer conductive plate, and central radial gas ports
+          </figcaption>
+        </figure>`,
+
+        building: `<p>To benchmark electrolysis chemistry without a PEM membrane, I built a modular 3D-printed multi-cell ground electrolyzer clamped with end frames, a central threaded tie-rod, rubber O-ring gaskets, bolted ring-lug electrode terminals, and twin blue pneumatic push-to-connect manifolds routed into clear water-filled collection jars.</p>
+        <p>On the electronics side, I soldered a custom perfboard controller powered by 18650 Li-ion cells, integrating an ESP32 microcontroller, dual relay modules, and DC-DC converters so the electrolyzer power circuit can be switched remotely during experiments.</p>
+        <figure class="chapter-media-frame" style="margin-top: 1.75rem;">
+          <div class="project-img-frame" style="cursor: zoom-in;" data-img-zoom="assets/images/Water Propulsion/ground-electrolyser.jpeg">
+            <img src="assets/images/Water Propulsion/ground-electrolyser.jpeg" alt="Ground-based 3D-printed multi-cell membrane-free electrolyzer stack" loading="lazy" />
+          </div>
+          <figcaption style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); margin-top: 0.75rem;">
+            Ground-Based Electrolyzer — Clamped 3D-printed multi-cell stack with O-ring seals, bolted electrode terminals, and dual pneumatic gas manifolds
+          </figcaption>
+        </figure>`,
+
+        testing: `<p>Benchtop ground testing focused on the membrane-free electrolyzer setup rather than a functioning flight thruster:</p>
+        <ul>
+          <li><strong>Electrolyte Concentration & Efficiency Trials:</strong> Conducted timed gas-generation runs using twin water-filled collection jars and a stopwatch to study water-to-salt concentration percentages and overall electrolysis efficiency.</li>
+          <li><strong>Wireless Circuit Control:</strong> Verified remote Bluetooth switching of the ESP32 dual-relay electrolyzer control circuit using a PS5 controller for safe, hands-off operation during test runs.</li>
+          <li><strong>Scope Boundary:</strong> No thruster-stage performance calculations, ignition tests, or vacuum thrust measurements have been performed yet.</li>
+        </ul>
+        <figure class="chapter-media-frame" style="margin-top: 1.75rem;">
+          <div class="project-img-frame" style="cursor: zoom-in;" data-img-zoom="assets/images/Water Propulsion/test-setup.jpeg">
+            <img src="assets/images/Water Propulsion/test-setup.jpeg" alt="Benchtop electrolysis test setup with twin collection jars, stopwatch, and ESP32 control circuit" loading="lazy" />
+          </div>
+          <figcaption style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); margin-top: 0.75rem;">
+            Benchtop Test Setup — Ground electrolyzer feeding twin collection jars alongside stopwatch timing and custom ESP32 relay controller
+          </figcaption>
+        </figure>
+        <div class="chapter-videos-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 1.75rem;">
+          <figure style="margin: 0;">
+            <div class="project-video-frame" style="border-radius: var(--radius-md); overflow: hidden; background: #000; box-shadow: var(--shadow-md); border: var(--glass-border);">
+              <video controls preload="metadata" style="width: 100%; display: block; max-height: 360px; object-fit: contain; background: #000;">
+                <source src="assets/videos/Water Propulsion/ps5-controller-test.mp4" type="video/mp4">
+                Your browser does not support HTML5 video.
+              </video>
+            </div>
+            <figcaption style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); margin-top: 0.75rem;">
+              Wireless Control Test — Switching the ESP32 + dual-relay electrolyzer circuit remotely via a PS5 controller over Bluetooth
+            </figcaption>
+          </figure>
+        </div>`,
+
+        whatFailed: ``,
+        whatChanged: ``,
+
+        currentStatus: `Patent Granted (App No: 473721-001, Electrolytic Thruster). Ground-based membrane-free electrolyzer built and tested for salt concentration and efficiency; spinning storage chamber partially fabricated; full rotary thruster prototype and thruster-stage calculations/testing have not yet been performed.`,
+
+        whatsNext: `Complete the motorized spinning-chamber test rig to verify centrifugal bubble separation experimentally, perform thruster nozzle and gas-feed calculations, and test controlled negative-pressure gas extraction under vacuum.`
       },
 
       specs: [
-        { label: "Propellant", value: "Deionized Water (H2O)" },
-        { label: "Architecture", value: "PEM Water Electrolysis + Pulse Expansion" },
-        { label: "Electrolysis Voltage", value: "2.1V - 2.8V DC" },
-        { label: "Plenum Pressure", value: "1.0 - 4.5 bar (regulated)" },
-        { label: "Test Setup", value: "Ambient Ground Test Bench" },
-        { label: "Classification", value: "Experimental Laboratory Prototype" }
+        { label: "Patent Status", value: "Granted (App No: 473721-001)" },
+        { label: "Propellant", value: "Water + Salt Electrolyte (Non-PEM)" },
+        { label: "Phase Separation", value: "Centrifugal Artificial Gravity (Spinning Chamber)" },
+        { label: "Gas Extraction", value: "Controlled Space-Vacuum Negative Pressure" },
+        { label: "Ground Test Rig", value: "3D-Printed Multi-Cell Electrolyzer + Twin Jars" },
+        { label: "Control Electronics", value: "ESP32 + Dual Relays + 18650 Pack (PS5 BT)" },
+        { label: "Current Stage", value: "Ground Electrolysis Tested; Thruster Untested" }
       ],
 
       gallery: [
-        { url: "assets/images/water_propulsion.jpg", caption: "Electrolysis chamber and gas regulation manifold during gas generation tests." }
+        { url: "assets/images/Water Propulsion/ground-electrolyser.jpeg", caption: "Ground-based 3D-printed multi-cell membrane-free electrolyzer stack with dual pneumatic manifolds." },
+        { url: "assets/images/Water Propulsion/test-setup.jpeg", caption: "Benchtop test rig for timed salt-concentration and electrolysis efficiency runs." },
+        { url: "assets/images/Water Propulsion/spinning-storage-chamber.jpeg", caption: "Early physical sub-assembly of the spinning storage chamber with radial inner gas-extraction ports." },
+        { url: "assets/images/Water Propulsion/thruster-cad.jpeg", caption: "CAD side view of the patented rotary water-based electrolytic thruster." }
       ],
 
-      documents: [
-        { name: "Electrolysis Gas Generation Test Report", type: "PDF Report", size: "3.1 MB", filename: "Water_Propulsion_Lab_Report.pdf" },
-        { name: "P&ID Schematic & Manifold Drawing", type: "PDF Drawing", size: "1.8 MB", filename: "Propulsion_PID_Schematic.pdf" }
-      ],
-
-      tags: ["Space Systems", "Propulsion", "Green Propellants", "Fluidics", "Electrochemistry"]
+      tags: ["Space Systems", "Propulsion", "Green Propellants", "Electrolysis", "Patent Granted"]
     },
 
     {
