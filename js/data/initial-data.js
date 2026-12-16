@@ -276,46 +276,92 @@ export const INITIAL_DATA = {
       title: "Experimental Micropropulsion",
       projectNumber: "PROJECT 03",
       category: "Propulsion",
-      subcategory: "Experimental Hardware",
+      subcategory: "Miniature Pulsed Plasma Thruster",
       year: "2025",
-      status: "Lab Research",
+      status: "Early Benchtop Arc Testing",
       statusType: "active",
       featured: true,
       heroImage: "assets/images/micropropulsion.jpg",
-      shortDescription: "Experimental work exploring compact electric propulsion and pulse-based plasma generation.",
-      leadQuote: "Exploring pulsed plasma discharge physics for sub-millinewton satellite attitude control and precision station keeping.",
-      overview: "Electric propulsion delivers orders-of-magnitude higher specific impulse than chemical systems. This project investigates pulsed plasma thruster (PPT) discharge geometries, ceramic nozzle ablation, and solid propellant feed architectures inside a vacuum test apparatus.",
+      shortDescription: "An experimental miniature pulsed plasma thruster concept using solid paraffin wax propellant, resin 3D-printed housings, and a 4-thruster individually addressable PCB card architecture.",
+      leadQuote: "Exploring miniature electric-arc micropropulsion by disintegrating solid paraffin wax across an electrode gap and expanding the vaporized fuel through a compact exhaust orifice.",
+      overview: "Compact satellites need ultra-small, modular impulse units for fine attitude adjustments without bulky propellant tanks or complex valves. This project explores a miniature pulsed plasma thruster (PPT) built around a solid paraffin wax fuel block, high-voltage arc disintegration across a micro-gap, resin 3D-printed housings, and a scalable 4-thruster individually addressable PCB card.",
       
       story: {
-        problem: "Nano-satellites require precision impulse bits (micro-Newton-seconds) for pointing and fine formation flying that mechanical cold-gas thrusters cannot deliver due to valve timing jitter.",
-        idea: "A coaxial pulsed plasma thruster geometry utilizing solid PTFE (Teflon) propellant ablated and ionized by a short microsecond high-voltage spark discharge.",
-        engineering: "High-voltage capacitive discharge circuit charging a low-ESR energy storage capacitor bank to 1.2 kV - 1.8 kV, triggered via a semiconductor solid-state switch and spark plug igniter.",
-        design: "Constructed with machinable alumina ceramic discharge channels, tungsten discharge pins, and beryllium-copper electrode rails mounted directly to an ISO-K vacuum flange port.",
-        building: "Fabricated custom discharge chambers on lathe, integrated Rogowski coils for nanosecond discharge current logging, and mated with vacuum chamber telemetry feedthroughs.",
-        testing: "Operated within high-vacuum chamber at 1.8e-6 mbar. Monitored plasma plume emission spectra and capacitive discharge damping curves on digital storage oscilloscopes.",
-        whatFailed: "Electrode erosion and carbon soot deposition along ceramic insulators caused intermittent dielectric breakdown and erratic ignition jitter during early multi-pulse tests.",
-        whatChanged: "Optimized insulator geometry with shadow-shielding recesses and increased trigger spark energy to stabilize ignition timing to sub-microsecond precision.",
-        currentStatus: "Active physics and experimental hardware exploration. Performance specifications remain editable subject to calibrated thrust-stand measurements.",
-        whatsNext: "Integration of torsional pendulum micro-thrust balance to measure impulse bit resolution and specific impulse."
+        problem: `Compact satellites need ultra-small, modular impulse units for fine attitude control and small orbital corrections without the mass, volume, and valve complexity of traditional pressurized thrusters.`,
+
+        idea: `<p>Build a miniature pulsed plasma thruster using a solid <strong>paraffin wax</strong> fuel block sandwiched in a simple two-electrode discharge geometry:</p>
+        <ul>
+          <li><strong>Electrode–Fuel–Gap Stack:</strong> A solid paraffin wax fuel block rests directly against one electrode, with a small air gap (or vacuum gap in space) above the wax and a second electrode positioned on top.</li>
+          <li><strong>Arc-Induced Disintegration & Outflow:</strong> When sudden high-voltage arcing occurs between the two electrodes under the electric field, the paraffin wax disintegrates and vaporizes inside the gap. Because the ambient/space pressure outside is lower than the localized pressure inside the disintegrated fuel gap, the vaporized fuel rushes outward through the exhaust orifice to create thrust.</li>
+          <li><strong>Modular 4-Thruster PCB Card:</strong> Extend the single thruster into a compact PCB card carrying four identical miniature thrusters, where each thruster can be addressed and fired independently.</li>
+        </ul>`,
+
+        engineering: `<p>The miniature thruster converts localized high-voltage arc energy into rapid solid-fuel disintegration without moving parts or liquid plumbing. The lower metal electrode makes direct contact with the paraffin wax block, while the upper electrode sits across the discharge gap next to a small exhaust orifice.</p>
+        <p>At the system level, mounting four of these thruster units onto a single PCB creates an individually addressable thruster card—allowing independent firing of each thruster for directional impulse control.</p>
+        <figure class="chapter-media-frame" style="margin-top: 1.75rem;">
+          <div class="project-img-frame" style="cursor: zoom-in;" data-img-zoom="assets/images/Micropropulsion/thruster-card-cad.png">
+            <img src="assets/images/Micropropulsion/thruster-card-cad.png" alt="CAD model of the 4-thruster individually addressable PCB card" loading="lazy" />
+          </div>
+          <figcaption style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); margin-top: 0.75rem;">
+            Thruster Card CAD — 2×2 array of four individually addressable miniature thrusters mounted on a single PCB board
+          </figcaption>
+        </figure>`,
+
+        design: `<p>The miniature thruster casing was designed in CAD with a compact square profile, four perimeter mounting tabs, an internal cavity for the solid paraffin wax fuel block, an upper electrode port, and a central exhaust pinhole. The prototype housing was fabricated via resin-based 3D printing to achieve clean small-scale features.</p>
+        <p>Note: No analytical thrust, impulse, or efficiency calculations have been performed for this concept yet.</p>
+        <figure class="chapter-media-frame" style="margin-top: 1.75rem;">
+          <div class="project-img-frame" style="cursor: zoom-in;" data-img-zoom="assets/images/Micropropulsion/fuel-block-in-thruster.jpeg">
+            <img src="assets/images/Micropropulsion/fuel-block-in-thruster.jpeg" alt="Resin 3D-printed miniature thruster housing loaded with solid paraffin wax fuel block" loading="lazy" />
+          </div>
+          <figcaption style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); margin-top: 0.75rem;">
+            Resin Prototype & Fuel Block — Solid paraffin wax fuel block fitted inside the resin 3D-printed miniature thruster housing
+          </figcaption>
+        </figure>`,
+
+        building: `Fabricated the miniature thruster housing using resin-based 3D printing, cast and fitted the solid paraffin wax fuel block into the chamber cavity, and assembled a single-unit benchtop test article mounted on a metal base electrode plate with an upper high-voltage wire lead.`,
+
+        testing: `<p>Conducted an open-air benchtop wax evaporation / arc-discharge test on the single resin 3D-printed prototype. Under rapid high-voltage arcing across the electrode gap, the paraffin wax visibly disintegrated and ejected vapor puffs out through the top exhaust pinhole.</p>
+        <p>Note: No quantitative thrust measurements, energy/ablation calculations, or vacuum chamber tests have been performed yet.</p>
+        <div style="margin-top: 1.5rem; padding: 0.9rem 1.15rem; border-radius: var(--radius-sm); background: rgba(194, 65, 12, 0.08); border: 1px solid rgba(194, 65, 12, 0.3); font-size: 0.92rem; color: var(--text-primary);">
+          <strong>⚠️ Audio Warning:</strong> The testing video below contains loud, sharp high-voltage arc discharge noise. Please lower your volume and be cautious if you are wearing headphones.
+        </div>
+        <div class="chapter-videos-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 1.25rem;">
+          <figure style="margin: 0;">
+            <div class="project-video-frame" style="border-radius: var(--radius-md); overflow: hidden; background: #000; box-shadow: var(--shadow-md); border: var(--glass-border);">
+              <video controls preload="metadata" style="width: 100%; display: block; max-height: 420px; object-fit: contain; background: #000;">
+                <source src="assets/videos/Micropropulsion/wax-evaporation-test.mp4" type="video/mp4">
+                Your browser does not support HTML5 video.
+              </video>
+            </div>
+            <figcaption style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); margin-top: 0.75rem;">
+              Wax Evaporation & Arc Test (⚠️ Sharp audio — caution with headphones) — High-voltage arcing vaporizing paraffin wax and venting vapor through the top exhaust orifice
+            </figcaption>
+          </figure>
+        </div>`,
+
+        whatFailed: ``,
+        whatChanged: ``,
+
+        currentStatus: `Early experimental proof-of-concept: single resin 3D-printed thruster prototype fabricated and tested in open air for paraffin wax arc disintegration; 4-thruster individually addressable PCB card modeled in CAD. No thrust calculations, PCB fabrication, or vacuum tests have been performed yet.`,
+
+        whatsNext: `Perform discharge energy and propellant-ablation calculations, fabricate and test the 4-thruster individually addressable PCB card, and evaluate arc behavior and thrust generation inside a vacuum environment.`
       },
 
       specs: [
-        { label: "Propellant Type", value: "Solid Fluoropolymer (PTFE)" },
-        { label: "Discharge Voltage", value: "1.2 kV - 1.8 kV (adjustable)" },
-        { label: "Vacuum Level", value: "1.8 × 10⁻⁶ mbar test environment" },
-        { label: "Discharge Energy", value: "2.5 - 5.0 Joules / pulse" },
-        { label: "Ignition Mechanism", value: "High-voltage solid-state trigger" }
+        { label: "Architecture", value: "Miniature Pulsed Plasma Thruster (PPT)" },
+        { label: "Propellant", value: "Solid Paraffin Wax Block" },
+        { label: "Housing Fabrication", value: "Resin 3D Printing" },
+        { label: "Discharge Principle", value: "High-Voltage Arc Disintegration Across Gap" },
+        { label: "Array Concept", value: "4-Thruster Individually Addressable PCB Card (CAD)" },
+        { label: "Current Stage", value: "Open-Air Wax Evaporation Test (No Calculations Yet)" }
       ],
 
       gallery: [
-        { url: "assets/images/micropropulsion.jpg", caption: "Plasma discharge emission plume captured at vacuum port interface." }
+        { url: "assets/images/Micropropulsion/fuel-block-in-thruster.jpeg", caption: "Solid paraffin wax fuel block fitted inside the resin 3D-printed miniature thruster housing." },
+        { url: "assets/images/Micropropulsion/thruster-card-cad.png", caption: "CAD model of the 4-thruster individually addressable PCB thruster card." }
       ],
 
-      documents: [
-        { name: "Pulsed Plasma Discharge Dynamics Memo", type: "PDF Note", size: "2.4 MB", filename: "PPT_Discharge_Dynamics.pdf" }
-      ],
-
-      tags: ["Propulsion", "Plasma Physics", "High Voltage", "Vacuum Testing", "Electric Propulsion"]
+      tags: ["Propulsion", "Micropropulsion", "Pulsed Plasma", "Paraffin Wax", "Resin 3D Printing"]
     },
 
     {
