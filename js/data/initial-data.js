@@ -580,50 +580,52 @@ export const INITIAL_DATA = {
     {
       id: "06",
       slug: "custom-satellite-flight-computer",
-      title: "Custom Satellite Flight Computer",
+      title: "Custom Flight Computer — Iteration 1",
       projectNumber: "PROJECT 06",
       category: "Electronics",
-      subcategory: "Space Systems",
-      year: "2024",
-      status: "Hardware Validated",
+      subcategory: "Flight Control & Avionics",
+      year: "2022",
+      status: "Custom PCB Built (Early Archive)",
       statusType: "completed",
       featured: false,
       heroImage: "assets/images/flight_computer.jpg",
-      shortDescription: "A custom embedded flight-computer prototype built around an ATmega328P, exploring spacecraft electronics and embedded systems.",
-      leadQuote: "Custom avionics hardware architecture engineered for low-power spacecraft telemetry and subsystem telemetry control.",
-      overview: "Designed as an avionics architecture testbed to study power-efficient satellite command & data handling (C&DH), fault tolerance, and multi-sensor bus integration.",
+      shortDescription: "An early custom-designed flight computer PCB (Iteration 1, started in 2022) built around Arduino firmware to integrate radio modules and stabilization sensors for holding a drone steady at its position.",
+      leadQuote: "An early hands-on exploration of custom flight-control PCB design—integrating radio links and position-stabilization sensors onto a single Arduino-based avionics board.",
+      overview: "Started in 2022 as an early foundational hardware build, Iteration 1 consolidated a microcontroller running Arduino firmware, radio communication interfaces, and stabilization sensor connections onto a single custom-designed flight controller PCB built to stabilize a drone at its position.",
       
       story: {
-        problem: "Commercial off-the-shelf development boards lack redundant power regulation, watchdog circuitry, and space-format bus pinouts needed for satellite subsystem integration.",
-        idea: "Design a dedicated CubeSat-compatible avionics board with isolated SPI/I2C sensor buses, redundant LDO regulators, onboard flash logging, and external hardware watchdog supervisor.",
-        engineering: "Features an ATmega328P microcontroller core, external SPI flash memory for telemetry buffering, Texas Instruments TPS-series low-dropout regulators, and radio transceiver header pins.",
-        design: "2-layer PCB designed in KiCad with continuous ground plane, thermal relief vias, gold ENIG surface finish, and standard PC/104 form factor mounting hole pattern.",
-        building: "SMD reflow soldered in workshop lab, cleaned in ultrasonic PCB bath, and bench-tested with logic analyzers and oscilloscopes.",
-        testing: "Subjected to 72-hour continuous telemetry ping test, simulated sensor dropouts, and brown-out voltage recovery cycles.",
-        whatFailed: "I2C bus lockup occurred when a slave sensor experienced voltage dips during high-draw transmit bursts.",
-        whatChanged: "Added automatic I2C bus recovery routine with software clock-toggling and dedicated power isolation switches for sensor peripherals.",
-        currentStatus: "Hardware validated and utilized across satellite subsystem test benches.",
-        whatsNext: "Designing 32-bit Cortex-M7 radiation-tolerant architecture with FRAM memory."
+        problem: `Jumper-wired breadboard drone controllers quickly become cluttered and unreliable when combining radio transceivers with multiple stabilization sensors. The goal was to bring the microcontroller, radio link, and stabilization sensor connections together onto a single custom-designed flight controller PCB capable of holding a drone stable at its position.`,
+
+        idea: `Design a dedicated Iteration 1 custom flight computer PCB running Arduino firmware, exposing clean onboard interfaces for integrating radio modules and external position-stabilization sensors.`,
+
+        engineering: `Built around an Arduino-compatible microcontroller environment (Arduino firmware) with organized hardware interfaces allowing modular integration of radio communication modules and position/attitude stabilization sensors on one unified board.`,
+
+        design: `Designed and laid out a custom single-board flight controller PCB integrating the microcontroller core, radio module interface, and stabilization sensor headers into a compact layout.`,
+
+        building: `Fabricated and assembled the Iteration 1 custom PCB as an early foundational embedded hardware build initiated in 2022.`,
+
+        testing: `As an early archival build started in 2022, formal logged flight-test data and hardware photographs were not preserved for this iteration.`,
+
+        whatFailed: ``,
+        whatChanged: ``,
+
+        currentStatus: `Archived early-stage hardware iteration (started in 2022) that laid the practical foundation for later custom PCB design and embedded flight-control work.`,
+
+        whatsNext: `Applying the lessons from Iteration 1 toward more capable custom avionics and tighter sensor-fusion architectures.`
       },
 
       specs: [
-        { label: "Core MCU", value: "ATmega328P @ 16 MHz (5V / 3.3V Logic)" },
-        { label: "Form Factor", value: "CubeSat PC/104 Standard Mounting" },
-        { label: "Storage", value: "32 Mbit SPI Flash Memory" },
-        { label: "Interfaces", value: "SPI, I2C, UART, JTAG/ISP" },
-        { label: "Power Draw", value: "120 mW nominal operating" }
+        { label: "Iteration", value: "Iteration 1 (Started 2022)" },
+        { label: "Application", value: "Drone Position Stabilization & Sensor Integration" },
+        { label: "Hardware", value: "Custom-Designed Flight Computer PCB" },
+        { label: "Firmware", value: "Arduino Firmware" },
+        { label: "Capabilities", value: "Modular Radio & Stabilization Sensor Integration" },
+        { label: "Archive Note", value: "Early Foundational Build (No Archived Test Logs / Photos)" }
       ],
 
-      gallery: [
-        { url: "assets/images/flight_computer.jpg", caption: "Flight computer PCB during oscilloscope signal integrity verification." }
-      ],
+      gallery: [],
 
-      documents: [
-        { name: "PCB Schematic & Board Layout", type: "PDF Schematic", size: "2.1 MB", filename: "Flight_CPU_Schematics.pdf" },
-        { name: "Gerber Manufacturing Package", type: "ZIP", size: "3.4 MB", filename: "Flight_CPU_Gerbers.zip" }
-      ],
-
-      tags: ["Electronics", "Avionics", "Embedded Systems", "PCB Design", "CubeSat"]
+      tags: ["Electronics", "Flight Control", "Avionics", "PCB Design", "Arduino"]
     },
 
     {
@@ -632,46 +634,63 @@ export const INITIAL_DATA = {
       title: "Modular CNC Machine",
       projectNumber: "PROJECT 07",
       category: "Manufacturing",
-      subcategory: "Machine Architecture",
+      subcategory: "Reconfigurable Machine Architecture",
       year: "2024",
-      status: "Operational in Workshop",
+      status: "Hardware Built",
       statusType: "completed",
       featured: false,
       heroImage: "assets/images/modular_cnc.jpg",
-      shortDescription: "An experimental modular CNC platform exploring accessible digital manufacturing and machine architecture.",
-      leadQuote: "Building precision machine tools to build better physical prototypes.",
-      overview: "To accelerate physical rapid prototyping, Hardik designed and assembled a high-rigidity modular 3-axis CNC milling machine for precision machining of aluminum, brass, acetal, and engineering composites.",
+      shortDescription: "A custom-built 3-axis leadscrew-driven CNC platform featuring a replaceable modular tool head and a reconfigurable aluminum extrusion workbed—adaptable across PCB milling, wood engraving, laser engraving, and 3D printing.",
+      leadQuote: "One rigid 3-axis leadscrew motion platform with a swappable tool head and reconfigurable extrusion bed—built to transform between milling, engraving, laser cutting, and 3D printing.",
+      overview: "Designed as a versatile 3-axis desktop fabrication platform using leadscrew motion transmission for high power transmission. By combining a replaceable Z-axis tool-head mount with a reconfigurable aluminum extrusion rail workbed, a single chassis adapts cleanly between PCB milling, wood engraving, laser engraving, and 3D printing.",
       
       story: {
-        problem: "Commercial desktop CNC routers frequently use rubber V-wheels on extruded aluminum tracks, lacking the dynamic stiffness required for tight-tolerance aluminum machining.",
-        idea: "A modular, gantry-style CNC machine built around MGN15 linear profile guide rails, C7 ballscrews, and heavy structural aluminum T-slot extrusions.",
-        engineering: "Direct-drive NEMA 23 stepper motors on X/Y/Z axes coupled to ballscrews via zero-backlash spider couplings. 1.5 kW air-cooled variable frequency spindle capable of up to 24,000 RPM.",
-        design: "Finite Element Analysis (FEA) performed on gantry risers to minimize resonance and deflection during heavy end-mill engagement.",
-        building: "Machined own custom aluminum motor mounts, gantry plates, and tramming fixtures. Trammed machine bed to within 0.03 mm across full 300 × 300 mm work envelope.",
-        testing: "Machined test calibration blocks measuring dimensional accuracy, perpendicularity, surface finish (Ra), and circularity.",
-        whatFailed: "Initial single-motor Y-axis drive caused subtle gantry racking under asymmetric tool loads.",
-        whatChanged: "Converted to dual-stepper synchronized Y-axis leadscrew configuration with independent homing limit switches for automatic squaring.",
-        currentStatus: "Primary rapid machining platform in workshop, having produced parts for all subsequent aerospace and robotic prototypes.",
-        whatsNext: "Adding 4th rotary axis indexing head and minimum quantity lubrication (MQL) mist system."
+        problem: `Single-purpose desktop fabrication tools—separate PCB mills, wood routers, laser engravers, and 3D printers—duplicate the same 3-axis Cartesian motion architecture while adding unnecessary cost and workshop footprint.`,
+
+        idea: `<p>Build a rigid <strong>3-axis leadscrew-driven CNC machine</strong> where both the tool side and the workpiece side are modular:</p>
+        <ul>
+          <li><strong>Replaceable Modular Head Mount:</strong> Swap the Z-axis carriage tool head between an end-milling spindle motor (PCB milling, wood engraving, soft-material cutting), a 3D-printing nozzle/extruder unit, a laser engraving head, or any other 3-DOF attachment.</li>
+          <li><strong>Reconfigurable Aluminum Extrusion Base:</strong> An open-frame aluminum extrusion rail workbed that lets you adjust clamping geometry and mount PCBs, wood, metal stock, or dedicated print surfaces directly onto the rails.</li>
+        </ul>`,
+
+        engineering: `Uses leadscrews across all three axes driven by stepper motors with flexible shaft couplings, providing high mechanical power transmission and rigidity compared to belt-driven desktop setups—capable of handling cutting loads for milling and engraving while retaining smooth 3-DOF positioning for laser or additive heads.`,
+
+        design: `Designed around a rigid slotted aluminum extrusion gantry frame braced with custom 3D-printed corner brackets, structural gussets, linear rod supports, and an interchangeable Z-axis tool-head mount. The moving Y-axis workbed uses an open grid of aluminum extrusion rails so different materials and fixtures can be clamped flexibly.`,
+
+        building: `<p>Constructed the complete 3-axis mechanical chassis from aluminum extrusion rails, smooth linear guide rods, leadscrew drives, NEMA 17 stepper motors, and custom blue 3D-printed structural brackets, bearing supports, and replaceable head mount.</p>
+        <figure class="chapter-media-frame" style="margin-top: 1.75rem;">
+          <div class="project-img-frame" style="cursor: zoom-in;" data-img-zoom="assets/images/CNC Machine/modular-cnc-build.jpg">
+            <img src="assets/images/CNC Machine/modular-cnc-build.jpg" alt="Custom-built 3-axis modular leadscrew CNC machine with replaceable head mount and aluminum extrusion rail base" loading="lazy" />
+          </div>
+          <figcaption style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); margin-top: 0.75rem;">
+            Modular 3-Axis CNC Build — Leadscrew-driven gantry with replaceable Z-axis tool-head mount and reconfigurable aluminum extrusion base
+          </figcaption>
+        </figure>`,
+
+        testing: `Built and assembled the 3-axis leadscrew motion chassis, replaceable tool-head carriage, and reconfigurable aluminum extrusion workbed to support multi-process operation across PCB milling, wood engraving, laser engraving, and 3D printing.`,
+
+        whatFailed: ``,
+        whatChanged: ``,
+
+        currentStatus: `Physical 3-axis modular CNC frame, leadscrew drives, replaceable head mount, and reconfigurable aluminum extrusion rail workbed built and assembled.`,
+
+        whatsNext: `Expanding swappable tool-head modules (end-milling spindle, laser engraver, and 3D-printing extruder) and logging multi-material fabrication tests.`
       },
 
       specs: [
-        { label: "Work Envelope", value: "300 × 300 × 90 mm (X, Y, Z)" },
-        { label: "Linear Guides", value: "MGN15 Precision Profile Linear Rails" },
-        { label: "Drive Mechanism", value: "SFU1204 Anti-Backlash Ballscrews" },
-        { label: "Spindle", value: "1.5 kW Air-Cooled ER11 (24k RPM)" },
-        { label: "Positional Accuracy", value: "± 0.03 mm across envelope" }
+        { label: "Kinematics", value: "3-Axis Cartesian Gantry (3-DOF)" },
+        { label: "Drive System", value: "Leadscrew Motion Transmission (High Power)" },
+        { label: "Tool Head", value: "Replaceable Modular Mount (Mill / Laser / 3D Print)" },
+        { label: "Workbed", value: "Reconfigurable Aluminum Extrusion Rail Base" },
+        { label: "Frame", value: "Aluminum Extrusions + Smooth Rods + 3D-Printed Brackets" },
+        { label: "Target Processes", value: "PCB Milling · Wood & Laser Engraving · 3D Printing" }
       ],
 
       gallery: [
-        { url: "assets/images/modular_cnc.jpg", caption: "Custom modular CNC milling machine during aluminum prototype machining." }
+        { url: "assets/images/CNC Machine/modular-cnc-build.jpg", caption: "Assembled 3-axis leadscrew CNC platform with replaceable tool-head mount and reconfigurable aluminum extrusion bed." }
       ],
 
-      documents: [
-        { name: "Machine Architecture & Structural FEA", type: "PDF Report", size: "3.7 MB", filename: "Modular_CNC_Design_Report.pdf" }
-      ],
-
-      tags: ["Manufacturing", "CNC", "Machine Design", "Mechanical Engineering", "Tooling"]
+      tags: ["Manufacturing", "CNC", "Modular Hardware", "Machine Design", "3-Axis"]
     },
 
     {
@@ -681,45 +700,88 @@ export const INITIAL_DATA = {
       projectNumber: "PROJECT 08",
       category: "Physics",
       subcategory: "Experimental Hardware",
-      year: "2023",
-      status: "Operational Apparatus",
+      year: "2024",
+      status: "Patent Filed · Prototype Tested",
       statusType: "completed",
       featured: false,
       heroImage: "assets/images/cloud_chamber.jpg",
-      shortDescription: "An experimental apparatus built to visualize particle tracks and explore radiation physics through hands-on experimentation.",
-      leadQuote: "Making the invisible visible: observing background cosmic rays and alpha particle ionization trails in real time.",
-      overview: "Built to observe subatomic physics directly. A continuously sensitive diffusion cloud chamber creates a supersaturated alcohol vapor zone where ionizing radiation triggers instantaneous condensation trails.",
+      shortDescription: "A patented (App No: 202421059911) low-power diffusion cloud chamber that shifts the 35–55 °C temperature gradient upward (40–67 °C heated vapor source, 5–12 °C Peltier-cooled base) to generate supersaturated isopropyl alcohol fumes without dry ice or extreme sub-zero cooling loads.",
+      leadQuote: "Shifting the cloud chamber temperature gradient upward—reducing cooling power consumption while creating a 35–55 °C thermal differential on a compact 12V 5A benchtop apparatus.",
+      overview: "Conventional cloud chambers rely on hard-to-source dry ice or power-hungry sub-zero chillers to drive the base plate far below 0 °C. Filed under Indian Patent Application 202421059911, this apparatus shifts the entire 35–55 °C temperature gradient upward—combining a nichrome-heated isopropyl alcohol sponge (40–67 °C) at the top with a fan-cooled Peltier base plate (5–12 °C) on a single 12V 5A supply.",
       
       story: {
-        problem: "Traditional cloud chambers using dry ice have short run times (under 30 minutes) and suffer from temperature instability.",
-        idea: "A solid-state, continuously operating Peltier-cooled diffusion chamber with closed-loop water cooling and precision LED sheet illumination.",
-        engineering: "Multi-stage thermoelectric Peltier cooling stack capable of reaching -32°C at the condenser plate, paired with a top-mounted heated alcohol felt reservoir.",
-        design: "Clear borosilicate glass cylinder sealed with silicone gaskets to maintain an airtight alcohol atmosphere with high optical clarity.",
-        building: "Assembled thermal management block with high-flow liquid CPU radiator, integrated digital temperature sensors, and high-voltage static clearing grid (+1 kV).",
-        testing: "Successfully visualized background cosmic muon tracks and dense, high-LET alpha particle trajectories from weak test sources.",
-        whatFailed: "Thermal bottleneck at the hot side of the Peltier elements initially prevented reaching temperatures below -20°C.",
-        whatChanged: "Upgraded water-cooling loop with copper cold plate and high-velocity pump, easily achieving continuous -30°C stability.",
-        currentStatus: "Fully functional physics demonstration and experimental radiation apparatus.",
-        whatsNext: "Automating particle track trajectory detection using high-frame-rate computer vision."
+        problem: `Conventional diffusion cloud chambers require dry ice—which is difficult to source reliably in many regions—or high-power sub-zero electrical chillers just to force the base plate below 0 °C and establish the temperature gradient required for alcohol vapor supersaturation.`,
+
+        idea: `<p>Filed under <strong>Patent Application 202421059911</strong> (Aug 8, 2024), the core invention <strong>shifts the entire temperature gradient upward</strong> to cut cooling power consumption:</p>
+        <ul>
+          <li><strong>Heated Vapor Source (40 – 67 °C):</strong> Actively heating an isopropyl-alcohol-soaked sponge enhances vapor formation at the top of the chamber.</li>
+          <li><strong>Moderate-Cold Base (5 – 12 °C):</strong> A Peltier module holds the base plate at 5–12 °C—establishing a full <strong>35–55 °C temperature gradient</strong> without fighting extreme sub-zero thermal loads.</li>
+          <li><strong>Self-Contained 12V 5A Platform:</strong> Powered from standard 220V 50Hz AC mains converted to 12V 5A DC, with rear external 12V and 5V jacks ready for laser or UV illumination accessories.</li>
+        </ul>`,
+
+        engineering: `<ul>
+          <li><strong>Upper Heating System:</strong> An isopropyl-alcohol-soaked sponge (50–1000 µm pore size) surrounded by a 25–50 turn nichrome wire heating coil (16–22 gauge) wired in parallel to the 12V supply inside a 3D-printed carrier.</li>
+          <li><strong>Lower Cooling System:</strong> A Peltier thermoelectric module connected in parallel to 12V DC, backed by a dedicated heatsink stack and four parallel 12V cooling fans to reject waste heat and prevent base-plate temperature creep.</li>
+          <li><strong>Embedded Monitoring & Expandability:</strong> An <strong>ATmega328P</strong> microcontroller (programmed in C++ on Arduino firmware, prototyped on breadboard and soldered onto a prototyping board) actively monitors cold-plate temperature and displays it on a 16×2 I2C LCD, while rear 12V and 5V power sockets support external laser and UV light sources.</li>
+        </ul>`,
+
+        design: `<p>Modeled around a 3D-printed base block with a precision friction-fit circular slot matching the glass bell jar (height 120–200 mm, diameter sized proportionally to the Peltier array length <em>a</em> from <code>a/√2</code> to <code>a/√2 + a/2</code>). The enclosure integrates dual-side fan shrouds, a rear SMPS mounting bracket, and back-panel IEC mains inlet plus external 12V/5V accessory ports.</p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 1.75rem;">
+          <figure class="chapter-media-frame" style="margin: 0;">
+            <div class="project-img-frame" style="cursor: zoom-in;" data-img-zoom="assets/images/Cloud Chamber/cloud-chamber-cad-front.png">
+              <img src="assets/images/Cloud Chamber/cloud-chamber-cad-front.png" alt="Front trimetric CAD view of the Cloud Chamber showing bell jar, upper heater ring, fan-cooled Peltier base, and LCD bay" loading="lazy" />
+            </div>
+            <figcaption style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); margin-top: 0.75rem;">
+              CAD Front Trimetric — Friction-fit bell jar, upper sponge/heater assembly, dual-side cooling ducts, and display cutout
+            </figcaption>
+          </figure>
+          <figure class="chapter-media-frame" style="margin: 0;">
+            <div class="project-img-frame" style="cursor: zoom-in;" data-img-zoom="assets/images/Cloud Chamber/cloud-chamber-cad-back.png">
+              <img src="assets/images/Cloud Chamber/cloud-chamber-cad-back.png" alt="Rear trimetric CAD view of the Cloud Chamber showing external 12V/5V accessory ports and AC mains power inlet" loading="lazy" />
+            </div>
+            <figcaption style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); margin-top: 0.75rem;">
+              CAD Rear Trimetric — Expandable 12V/5V external sockets (for laser/UV illumination), terminals, and AC inlet
+            </figcaption>
+          </figure>
+        </div>`,
+
+        building: `<p>3D-printed the friction-fit bell jar base, upper heating-coil assembly, cooling fan shrouds, and power-supply brackets; assembled the glass bell jar, Peltier heatsink stack with four 12V fans, 220V-to-12V 5A power supply, routed cable looms, and soldered ATmega328P temperature-monitoring board into a compact benchtop unit.</p>
+        <figure class="chapter-media-frame" style="margin-top: 1.75rem;">
+          <div class="project-img-frame" style="cursor: zoom-in;" data-img-zoom="assets/images/Cloud Chamber/cloud-chamber-built.jpg">
+            <img src="assets/images/Cloud Chamber/cloud-chamber-built.jpg" alt="Assembled physical Cloud Chamber prototype with glass bell jar, upper heater assembly, fan-cooled Peltier base, and 12V 5A power supply" loading="lazy" />
+          </div>
+          <figcaption style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); margin-top: 0.75rem;">
+            Built Prototype — Completed benchtop Cloud Chamber apparatus with glass bell jar, cooling fan stack, and rear 12V 5A SMPS
+          </figcaption>
+        </figure>`,
+
+        testing: `Benchtop electrical and thermal testing confirmed the shifted-gradient operation on the 12V 5A supply and revealed the formation of condensed isopropyl alcohol fumes directly onto the cooled base plate of the cloud chamber. (Experimental test video to be added in a future update.)`,
+
+        whatFailed: ``,
+        whatChanged: ``,
+
+        currentStatus: `Physical prototype built and bench-tested (confirming condensed isopropyl alcohol fume formation on the base plate). Indian Patent Application Filed (App No: 202421059911).`,
+
+        whatsNext: `Connecting external laser/UV lateral illumination to the rear 12V/5V accessory ports and capturing video documentation of vapor condensation and particle tracks.`
       },
 
       specs: [
-        { label: "Cooling Method", value: "Thermoelectric Peltier + Liquid Heat Exchanger" },
-        { label: "Condenser Temperature", value: "-30°C to -32°C continuous" },
-        { label: "Vapor Medium", value: "Isopropanol (99.9% Purity)" },
-        { label: "Illumination", value: "High-CRI Lateral Collimated LED Sheet" },
-        { label: "High Voltage Field", value: "+1.2 kV Electrostatic Clearing Grid" }
+        { label: "Patent Status", value: "Application Filed (App No: 202421059911)" },
+        { label: "Thermal Gradient", value: "35 – 55 °C Shifted Gradient" },
+        { label: "Hot / Cold Zones", value: "40 – 67 °C (Nichrome Heater) / 5 – 12 °C (Peltier)" },
+        { label: "Power Supply", value: "220V 50Hz AC → 12V 5A DC (+ 12V & 5V Ext. Jacks)" },
+        { label: "Bell Jar", value: "Friction-Fit Glass Bell Jar (120 – 200 mm Height)" },
+        { label: "Heat Rejection", value: "Peltier + Heatsinks + 4× 12V Parallel Cooling Fans" },
+        { label: "Controller", value: "ATmega328P (Arduino C++) + 16×2 I2C LCD" }
       ],
 
       gallery: [
-        { url: "assets/images/cloud_chamber.jpg", caption: "Alpha particle ionization tracks visualized in supersaturated vapor layer." }
+        { url: "assets/images/Cloud Chamber/cloud-chamber-built.jpg", caption: "Assembled benchtop Cloud Chamber prototype with glass bell jar, fan-cooled Peltier base, and 12V 5A supply." },
+        { url: "assets/images/Cloud Chamber/cloud-chamber-cad-front.png", caption: "Front trimetric CAD view showing bell jar, upper nichrome/sponge heater ring, and cooling ducts." },
+        { url: "assets/images/Cloud Chamber/cloud-chamber-cad-back.png", caption: "Rear trimetric CAD view showing external 12V/5V laser/UV accessory ports and AC mains inlet." }
       ],
 
-      documents: [
-        { name: "Diffusion Chamber Physics & Thermal Calculations", type: "PDF Notes", size: "2.8 MB", filename: "Cloud_Chamber_Physics_Notes.pdf" }
-      ],
-
-      tags: ["Physics", "Experimental Hardware", "Thermal Systems", "Particle Physics"]
+      tags: ["Physics", "Experimental Hardware", "Thermal Systems", "Patent Filed", "Instrumentation"]
     },
 
     {
@@ -873,7 +935,7 @@ export const INITIAL_DATA = {
         status: "Application Filed",
         statusBadge: "Pending Application",
         year: "2024",
-        summary: "A continuously operating solid-state diffusion cloud chamber apparatus with thermoelectric multi-stage Peltier cooling, high-voltage electrostatic clearing grid, and precision illumination for real-time particle track visualization."
+        summary: "A low-power diffusion cloud chamber that shifts the 35–55 °C temperature gradient upward (40–67 °C nichrome-heated isopropyl alcohol sponge, 5–12 °C Peltier-cooled base with four cooling fans) on a 12V 5A supply, with ATmega328P I2C LCD temperature monitoring and external 12V/5V illumination ports."
       }
     ],
     conferences: [
