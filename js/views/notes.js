@@ -9,7 +9,7 @@ let currentCategory = 'All';
 
 export function renderNotes() {
   const notes = store.getNotes(currentCategory);
-  const categories = ['All', 'Space Mechanisms', 'Propulsion', 'Manufacturing', 'Electronics'];
+  const categories = ['All', 'Robotics', 'Propulsion', 'Physics', 'Electronics'];
 
   return `
     <section class="section-spacing">

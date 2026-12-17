@@ -114,12 +114,12 @@ export function renderResume() {
             <h2 class="resume-section-title">Patents & Research Publications</h2>
             ${(research.patents || []).map(pat => `
               <div style="margin-bottom: 0.6rem; font-size: 0.88rem;">
-                <strong>[Patent Pending]</strong> ${pat.title} — ${pat.context} (${pat.year})
+                <strong>[${pat.status === 'Patent Granted' ? 'Patent Granted' : 'Patent Filed'}]</strong> ${pat.title} — ${pat.context}${pat.appNumber ? ` (App No: ${pat.appNumber})` : ''} (${pat.year})
               </div>
             `).join('')}
             ${(research.publications || []).map(pub => `
               <div style="margin-bottom: 0.6rem; font-size: 0.88rem;">
-                <strong>[Manuscript]</strong> "${pub.title}" — ${pub.authors} (${pub.year})
+                <strong>[${pub.status || 'Manuscript'}]</strong> "${pub.title}" — ${pub.authors} (${pub.year})
               </div>
             `).join('')}
           </section>
@@ -138,9 +138,9 @@ export function renderResume() {
           <section class="resume-section" style="margin-bottom: 0;">
             <h2 class="resume-section-title">Technical Skills & Software</h2>
             <div style="font-size: 0.88rem; line-height: 1.6; color: var(--text-secondary);">
-              <div><strong>Mechanical:</strong> CAD (SolidWorks, Siemens NX, Inventor), FEA, Vibration, DFM, CNC Milling</div>
-              <div><strong>Space Systems:</strong> CubeSat Bus, Deployable Tape Booms, Space Mechanisms, TVAC Testing</div>
-              <div><strong>Electronics & Firmware:</strong> Embedded C/C++, KiCad PCB, AVR/ARM Cortex, FPGA, ROS 2, Linux</div>
+              <div><strong>Mechanical & Simulation:</strong> CAD (SolidWorks, Siemens NX, Onshape, Inventor, Fusion), FEA, RVA, Altair Inspire, SimSolid, Ansys Workbench, DFM/DfAM</div>
+              <div><strong>Space Systems:</strong> CubeSat Structures, Deployable Boom & Membrane Mechanisms, Structural & Thermal Analysis</div>
+              <div><strong>Electronics & Robotics:</strong> Embedded C/C++, Arduino/GRBL, Raspberry Pi, ESP32, KiCad PCB, Empirical Kinematic Calibration, Linux</div>
             </div>
           </section>
         </div>

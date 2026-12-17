@@ -90,8 +90,15 @@ export function initContactEvents() {
   if (form) {
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      const name = document.getElementById('contact-name').value;
-      showToast(`Thank you, ${name}. Your message has been sent directly to Hardik.`, 'success');
+      const config = store.getConfig();
+      const name = document.getElementById('contact-name').value.trim();
+      const email = document.getElementById('contact-email').value.trim();
+      const topic = document.getElementById('contact-topic').value;
+      const message = document.getElementById('contact-message').value.trim();
+      const subject = encodeURIComponent(`[Portfolio Inquiry] ${topic} — ${name}`);
+      const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nTopic: ${topic}\n\nMessage:\n${message}`);
+      showToast(`Opening your email client to send message to ${config.email}...`, 'info');
+      window.location.href = `mailto:${config.email}?subject=${subject}&body=${body}`;
       form.reset();
     });
   }

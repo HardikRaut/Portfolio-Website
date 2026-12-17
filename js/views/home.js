@@ -140,7 +140,7 @@ export function renderHome() {
               ● Updated ${config.currentlyBuildingDate}
             </div>
             <p style="font-size: 1.05rem; line-height: 1.7; color: var(--text-secondary); margin-top: 0.75rem;">
-              Currently finalizing TVAC cold-junction calibration for the tape-spring deployer and gathering optical pressure telemetry on the water electrolysis test manifold.
+              Iterating on compact deployable spacecraft mechanisms, membrane-free water electrolysis experiments, empirical robotic calibration, and custom embedded hardware.
             </p>
           </div>
 

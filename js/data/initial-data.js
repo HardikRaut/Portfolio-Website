@@ -16,7 +16,7 @@ export const INITIAL_DATA = {
     linkedin: "https://www.linkedin.com/in/hardik-raut-09164936b",
     location: "Pune, India",
     currentlyBuilding: "Experimental propulsion systems and compact spacecraft mechanisms.",
-    currentlyBuildingDate: "September 2026",
+    currentlyBuildingDate: "December 2026",
     currentlyThinking: [
       "Space manufacturing",
       "Micropropulsion",
@@ -630,74 +630,9 @@ export const INITIAL_DATA = {
 
     {
       id: "07",
-      slug: "modular-cnc-machine",
-      title: "Modular CNC Machine",
-      projectNumber: "PROJECT 07",
-      category: "Manufacturing",
-      subcategory: "Reconfigurable Machine Architecture",
-      year: "2024",
-      status: "Hardware Built",
-      statusType: "completed",
-      featured: false,
-      heroImage: "assets/images/modular_cnc.jpg",
-      shortDescription: "A custom-built 3-axis leadscrew-driven CNC platform featuring a replaceable modular tool head and a reconfigurable aluminum extrusion workbed—adaptable across PCB milling, wood engraving, laser engraving, and 3D printing.",
-      leadQuote: "One rigid 3-axis leadscrew motion platform with a swappable tool head and reconfigurable extrusion bed—built to transform between milling, engraving, laser cutting, and 3D printing.",
-      overview: "Designed as a versatile 3-axis desktop fabrication platform using leadscrew motion transmission for high power transmission. By combining a replaceable Z-axis tool-head mount with a reconfigurable aluminum extrusion rail workbed, a single chassis adapts cleanly between PCB milling, wood engraving, laser engraving, and 3D printing.",
-      
-      story: {
-        problem: `Single-purpose desktop fabrication tools—separate PCB mills, wood routers, laser engravers, and 3D printers—duplicate the same 3-axis Cartesian motion architecture while adding unnecessary cost and workshop footprint.`,
-
-        idea: `<p>Build a rigid <strong>3-axis leadscrew-driven CNC machine</strong> where both the tool side and the workpiece side are modular:</p>
-        <ul>
-          <li><strong>Replaceable Modular Head Mount:</strong> Swap the Z-axis carriage tool head between an end-milling spindle motor (PCB milling, wood engraving, soft-material cutting), a 3D-printing nozzle/extruder unit, a laser engraving head, or any other 3-DOF attachment.</li>
-          <li><strong>Reconfigurable Aluminum Extrusion Base:</strong> An open-frame aluminum extrusion rail workbed that lets you adjust clamping geometry and mount PCBs, wood, metal stock, or dedicated print surfaces directly onto the rails.</li>
-        </ul>`,
-
-        engineering: `Uses leadscrews across all three axes driven by stepper motors with flexible shaft couplings, providing high mechanical power transmission and rigidity compared to belt-driven desktop setups—capable of handling cutting loads for milling and engraving while retaining smooth 3-DOF positioning for laser or additive heads.`,
-
-        design: `Designed around a rigid slotted aluminum extrusion gantry frame braced with custom 3D-printed corner brackets, structural gussets, linear rod supports, and an interchangeable Z-axis tool-head mount. The moving Y-axis workbed uses an open grid of aluminum extrusion rails so different materials and fixtures can be clamped flexibly.`,
-
-        building: `<p>Constructed the complete 3-axis mechanical chassis from aluminum extrusion rails, smooth linear guide rods, leadscrew drives, NEMA 17 stepper motors, and custom blue 3D-printed structural brackets, bearing supports, and replaceable head mount.</p>
-        <figure class="chapter-media-frame" style="margin-top: 1.75rem;">
-          <div class="project-img-frame" style="cursor: zoom-in;" data-img-zoom="assets/images/CNC Machine/modular-cnc-build.jpg">
-            <img src="assets/images/CNC Machine/modular-cnc-build.jpg" alt="Custom-built 3-axis modular leadscrew CNC machine with replaceable head mount and aluminum extrusion rail base" loading="lazy" />
-          </div>
-          <figcaption style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); margin-top: 0.75rem;">
-            Modular 3-Axis CNC Build — Leadscrew-driven gantry with replaceable Z-axis tool-head mount and reconfigurable aluminum extrusion base
-          </figcaption>
-        </figure>`,
-
-        testing: `Built and assembled the 3-axis leadscrew motion chassis, replaceable tool-head carriage, and reconfigurable aluminum extrusion workbed to support multi-process operation across PCB milling, wood engraving, laser engraving, and 3D printing.`,
-
-        whatFailed: ``,
-        whatChanged: ``,
-
-        currentStatus: `Physical 3-axis modular CNC frame, leadscrew drives, replaceable head mount, and reconfigurable aluminum extrusion rail workbed built and assembled.`,
-
-        whatsNext: `Expanding swappable tool-head modules (end-milling spindle, laser engraver, and 3D-printing extruder) and logging multi-material fabrication tests.`
-      },
-
-      specs: [
-        { label: "Kinematics", value: "3-Axis Cartesian Gantry (3-DOF)" },
-        { label: "Drive System", value: "Leadscrew Motion Transmission (High Power)" },
-        { label: "Tool Head", value: "Replaceable Modular Mount (Mill / Laser / 3D Print)" },
-        { label: "Workbed", value: "Reconfigurable Aluminum Extrusion Rail Base" },
-        { label: "Frame", value: "Aluminum Extrusions + Smooth Rods + 3D-Printed Brackets" },
-        { label: "Target Processes", value: "PCB Milling · Wood & Laser Engraving · 3D Printing" }
-      ],
-
-      gallery: [
-        { url: "assets/images/CNC Machine/modular-cnc-build.jpg", caption: "Assembled 3-axis leadscrew CNC platform with replaceable tool-head mount and reconfigurable aluminum extrusion bed." }
-      ],
-
-      tags: ["Manufacturing", "CNC", "Modular Hardware", "Machine Design", "3-Axis"]
-    },
-
-    {
-      id: "08",
       slug: "cloud-chamber",
       title: "Cloud Chamber",
-      projectNumber: "PROJECT 08",
+      projectNumber: "PROJECT 07",
       category: "Physics",
       subcategory: "Experimental Hardware",
       year: "2024",
@@ -782,6 +717,71 @@ export const INITIAL_DATA = {
       ],
 
       tags: ["Physics", "Experimental Hardware", "Thermal Systems", "Patent Filed", "Instrumentation"]
+    },
+
+    {
+      id: "08",
+      slug: "modular-cnc-machine",
+      title: "Modular CNC Machine",
+      projectNumber: "PROJECT 08",
+      category: "Manufacturing",
+      subcategory: "Reconfigurable Machine Architecture",
+      year: "2024",
+      status: "Hardware Built",
+      statusType: "completed",
+      featured: false,
+      heroImage: "assets/images/modular_cnc.jpg",
+      shortDescription: "A custom-built 3-axis leadscrew-driven CNC platform featuring a replaceable modular tool head and a reconfigurable aluminum extrusion workbed—adaptable across PCB milling, wood engraving, laser engraving, and 3D printing.",
+      leadQuote: "One rigid 3-axis leadscrew motion platform with a swappable tool head and reconfigurable extrusion bed—built to transform between milling, engraving, laser cutting, and 3D printing.",
+      overview: "Designed as a versatile 3-axis desktop fabrication platform using leadscrew motion transmission for high power transmission. By combining a replaceable Z-axis tool-head mount with a reconfigurable aluminum extrusion rail workbed, a single chassis adapts cleanly between PCB milling, wood engraving, laser engraving, and 3D printing.",
+      
+      story: {
+        problem: `Single-purpose desktop fabrication tools—separate PCB mills, wood routers, laser engravers, and 3D printers—duplicate the same 3-axis Cartesian motion architecture while adding unnecessary cost and workshop footprint.`,
+
+        idea: `<p>Build a rigid <strong>3-axis leadscrew-driven CNC machine</strong> where both the tool side and the workpiece side are modular:</p>
+        <ul>
+          <li><strong>Replaceable Modular Head Mount:</strong> Swap the Z-axis carriage tool head between an end-milling spindle motor (PCB milling, wood engraving, soft-material cutting), a 3D-printing nozzle/extruder unit, a laser engraving head, or any other 3-DOF attachment.</li>
+          <li><strong>Reconfigurable Aluminum Extrusion Base:</strong> An open-frame aluminum extrusion rail workbed that lets you adjust clamping geometry and mount PCBs, wood, metal stock, or dedicated print surfaces directly onto the rails.</li>
+        </ul>`,
+
+        engineering: `Uses leadscrews across all three axes driven by stepper motors with flexible shaft couplings, providing high mechanical power transmission and rigidity compared to belt-driven desktop setups—capable of handling cutting loads for milling and engraving while retaining smooth 3-DOF positioning for laser or additive heads.`,
+
+        design: `Designed around a rigid slotted aluminum extrusion gantry frame braced with custom 3D-printed corner brackets, structural gussets, linear rod supports, and an interchangeable Z-axis tool-head mount. The moving Y-axis workbed uses an open grid of aluminum extrusion rails so different materials and fixtures can be clamped flexibly.`,
+
+        building: `<p>Constructed the complete 3-axis mechanical chassis from aluminum extrusion rails, smooth linear guide rods, leadscrew drives, NEMA 17 stepper motors, and custom blue 3D-printed structural brackets, bearing supports, and replaceable head mount.</p>
+        <figure class="chapter-media-frame" style="margin-top: 1.75rem;">
+          <div class="project-img-frame" style="cursor: zoom-in;" data-img-zoom="assets/images/CNC Machine/modular-cnc-build.jpg">
+            <img src="assets/images/CNC Machine/modular-cnc-build.jpg" alt="Custom-built 3-axis modular leadscrew CNC machine with replaceable head mount and aluminum extrusion rail base" loading="lazy" />
+          </div>
+          <figcaption style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); margin-top: 0.75rem;">
+            Modular 3-Axis CNC Build — Leadscrew-driven gantry with replaceable Z-axis tool-head mount and reconfigurable aluminum extrusion base
+          </figcaption>
+        </figure>`,
+
+        testing: `Built and assembled the 3-axis leadscrew motion chassis, replaceable tool-head carriage, and reconfigurable aluminum extrusion workbed to support multi-process operation across PCB milling, wood engraving, laser engraving, and 3D printing.`,
+
+        whatFailed: ``,
+        whatChanged: ``,
+
+        currentStatus: `Physical 3-axis modular CNC frame, leadscrew drives, replaceable head mount, and reconfigurable aluminum extrusion rail workbed built and assembled.`,
+
+        whatsNext: `Expanding swappable tool-head modules (end-milling spindle, laser engraver, and 3D-printing extruder) and logging multi-material fabrication tests.`
+      },
+
+      specs: [
+        { label: "Kinematics", value: "3-Axis Cartesian Gantry (3-DOF)" },
+        { label: "Drive System", value: "Leadscrew Motion Transmission (High Power)" },
+        { label: "Tool Head", value: "Replaceable Modular Mount (Mill / Laser / 3D Print)" },
+        { label: "Workbed", value: "Reconfigurable Aluminum Extrusion Rail Base" },
+        { label: "Frame", value: "Aluminum Extrusions + Smooth Rods + 3D-Printed Brackets" },
+        { label: "Target Processes", value: "PCB Milling · Wood & Laser Engraving · 3D Printing" }
+      ],
+
+      gallery: [
+        { url: "assets/images/CNC Machine/modular-cnc-build.jpg", caption: "Assembled 3-axis leadscrew CNC platform with replaceable tool-head mount and reconfigurable aluminum extrusion bed." }
+      ],
+
+      tags: ["Manufacturing", "CNC", "Modular Hardware", "Machine Design", "3-Axis"]
     },
 
     {
@@ -973,69 +973,72 @@ export const INITIAL_DATA = {
   notes: [
     {
       id: "note-01",
-      slug: "tape-spring-hysteresis-observations",
-      title: "Measuring Hysteresis and Micro-Stiction in CuBe2 Tape Springs",
-      category: "Space Mechanisms",
-      date: "September 02, 2026",
+      slug: "empirical-kinematic-calibration-without-cad",
+      title: "Replacing Analytical Kinematics with a 24-Point Ultrasonic Calibration Sweep",
+      category: "Robotics",
+      date: "December 2026",
       readTime: "4 min read",
-      summary: "Experimental notes on non-linear strain behavior during continuous unspooling cycles at varied thermal setpoints.",
-      content: `When calculating deployment force margins for compact boom deployers, classic linear beam theory overestimates the available unwinding torque near the center hub by approximately 18-22%.
+      summary: "How measuring a closed-chain 4-DOF parallelogram arm with two temporary HC-SR04 sensors eliminated fragile CAD-based trigonometry and enabled sensor-free 50 Hz Cartesian control.",
+      content: `Closed-chain parallelogram robotic arms keep heavy stepper motors near the base, but they couple motor axes non-linearly: driving Motor X to change reach also shifts height Z, and vice versa. On a 3D-printed prototype, exact link dimensions and assembly tolerances rarely match idealized CAD equations.
 
-In our test bench trials with 0.12 mm Beryllium-Copper (CuBe2) heat-treated strips, we observed significant inter-layer friction when unlubricated in ambient conditions. Under high vacuum, this manifests as micro-stiction steps unless an ultra-thin sputtered dry-film MoS2 or Diamond-Like Carbon (DLC) coating is applied.
-
-Key findings:
-1. Ribbon thickness tolerance (± 0.005 mm) directly impacts deployment force exponentially (proportional to t³).
-2. Spool hub radius must exceed 12x ribbon thickness to eliminate plastic strain during 6-month stowage.
-3. Fluidic damping must scale non-linearly with deployment velocity to avoid terminal snap-back shocks.`,
-      tags: ["Mechanisms", "Testing", "Materials", "Space Systems"]
+Instead of fighting analytical trigonometry, I built a five-stage empirical calibration loop on a Raspberry Pi 4 + Arduino Uno (GRBL) + Arduino Nano:
+1. Temporarily bolt two orthogonal HC-SR04 ultrasonic sensors onto the end-effector (front-facing to a flat cupboard wall, downward-facing to the shelf) and sweep a 24-point boustrophedon (snake) motor grid to minimize backlash reversals.
+2. Sample each point 7 times (30 ms apart) and take the median—giving a 50% breakdown point that completely rejects wild 40 kHz echoes off cables or linkage hinges.
+3. Fit two independent 3rd-order bivariate polynomials (10 features each) via closed-form ordinary least squares, achieving RMSE = 0.44 cm across the workspace.
+4. Differentiate the cubic surfaces analytically to form an exact 2×2 Jacobian and invert it in real time via Levenberg–Marquardt damping (< 0.2 ms, 3–5 iterations).
+5. Save the 20 learned scalar weights to calibration_model.json, physically unbolt the temporary sonar sensors, and run 50 Hz sensor-free Cartesian joystick control.`,
+      tags: ["Robotics", "Kinematic Calibration", "Inverse Kinematics", "GRBL"]
     },
     {
       id: "note-02",
-      slug: "electrolysis-bubble-dynamics-micro-gravity",
-      title: "Gas-Liquid Boundary Separation in Miniature Electrolysis Cells",
-      category: "Propulsion",
-      date: "August 18, 2026",
-      readTime: "5 min read",
-      summary: "Observations on two-phase fluid behavior and membrane water-flooding prevention in compact hydrogen/oxygen generators.",
-      content: `In ground testing of water electrolysis for micro-propulsion, buoyancy naturally pulls H2 and O2 bubbles away from the titanium mesh electrodes. However, in orbital microgravity, surface tension dominates, and gas bubbles coalesce into an insulating sheath over the catalyst layer.
+      slug: "shifting-cloud-chamber-temperature-gradient",
+      title: "Shifting a Cloud Chamber's Temperature Gradient Upward to Cut Cooling Power",
+      category: "Physics",
+      date: "October 2026",
+      readTime: "3 min read",
+      summary: "Why forcing a cloud chamber base plate below 0 °C wastes electrical power—and how heating the vapor source lets a 5–12 °C Peltier base still build a 35–55 °C gradient.",
+      content: `Most DIY and commercial diffusion cloud chambers share a single assumption: cool the base plate far below 0 °C using dry ice or power-hungry multi-stage chillers. In practice, dry ice is hard to source reliably, and driving a thermoelectric Peltier stack deep into sub-zero territory creates massive waste-heat rejection problems.
 
-We constructed a high-speed optical monitoring cell to evaluate acoustic vibration agitation at 28 kHz.
+In my filed patent design (App No: 202421059911), the key shift is realizing that alcohol vapor supersaturation depends on the temperature gradient rather than freezing temperatures alone:
+1. Raise the upper isopropyl-alcohol-soaked sponge to 40–67 °C using a 25–50 turn nichrome heating coil on 12V DC, accelerating alcohol vapor formation.
+2. Hold the Peltier-cooled base plate at just 5–12 °C backed by heatsinks and four parallel 12V cooling fans, maintaining a full 35–55 °C gradient across a 120–200 mm friction-fit glass bell jar.
+3. Power the entire apparatus—heater, cooler, fans, ATmega328P + 16×2 I2C LCD monitor, and rear 12V/5V illumination sockets—from a single 12V 5A supply.
 
-Preliminary findings indicate that ultrasonic pulse agitation effectively dislodges micro-bubbles under 50 microns before they coalesce, reducing cell overpotential by 310 mV at 1.5 A/cm² current density.`,
-      tags: ["Propulsion", "Fluidics", "Electrochemistry", "Experiments"]
+Benchtop testing confirmed condensed isopropyl alcohol fume formation directly onto the cooled base plate without dry ice.`,
+      tags: ["Physics", "Thermal Systems", "Peltier", "Patent Filed"]
     },
     {
       id: "note-03",
-      slug: "machining-thin-walled-aluminum-envelopes",
-      title: "Fixturing Strategy for 0.8 mm Thin-Wall 6061-T6 CubeSat Chassis",
-      category: "Manufacturing",
-      date: "July 24, 2026",
-      readTime: "3 min read",
-      summary: "Eliminating harmonic chatter and workpiece deflection when CNC milling lightweight aerospace structural envelopes.",
-      content: `Machining 0.8 mm structural ribs on 6061-T6 aluminum without distortion requires strict control over tool engagement angle and clamping stress.
+      slug: "centrifugal-bubble-separation-water-electrolysis",
+      title: "Centrifugal Bubble Separation for Membrane-Free Water Electrolysis",
+      category: "Propulsion",
+      date: "August 2026",
+      readTime: "4 min read",
+      summary: "Design notes on spinning an entire water storage chamber to simulate gravity for gas–liquid separation, paired with benchtop saltwater electrolysis experiments.",
+      content: `Water is an ideal green spacecraft propellant—inert, dense, and safe during launch—until you try to electrolyze it in orbital microgravity. Without buoyancy, H2 and O2 bubbles cling directly to electrode plates instead of rising away, insulating the electrodes and stalling gas generation.
 
-Our standardized workflow:
-1. Low melting point alloy (Cerrobend) or machinable wax backing poured inside the hollowed pocket for internal support during final finish passes.
-2. 3-flute carbide DLC-coated micro endmills running at 18,000 RPM with 0.08 mm chip load.
-3. Climb milling exclusively with constant engagement trochoidal toolpaths to minimize radial cutting forces.
+Rather than relying on complex, costly PEM membranes, my granted patent architecture (App No: 473721-001) spins the complete water storage chamber to generate artificial gravity via centrifugal force:
+1. Denser liquid water stays pressed along the outer circumference where the conductive electrode plates sit inside the chamber.
+2. Lighter electrolysis gas bubbles migrate inward toward the inner circumference, separating cleanly from the electrodes.
+3. Controlled negative pressure from the vacuum of space draws the accumulated gases out through central extraction ports toward the thruster.
 
-Result: Wall thickness uniformity held within ± 0.015 mm with zero measurable rib warping.`,
-      tags: ["Manufacturing", "CNC", "Machining", "CAD/CAM"]
+On the ground, I built a membrane-free 3D-printed multi-cell electrolyzer (switched wirelessly via an ESP32 + dual relays + PS5 controller) to benchmark water-to-salt concentration ratios and electrolysis efficiency before moving to full rotary thruster calculations and testing.`,
+      tags: ["Propulsion", "Electrolysis", "Space Systems", "Patent Granted"]
     },
     {
       id: "note-04",
-      slug: "emg-filter-hardware-topology",
-      title: "Active Analog Front-End Filtering for Bio-Potential Extraction",
+      slug: "from-nitinol-sma-to-custom-emg-pcb",
+      title: "From Nitinol SMA Artificial Muscles to an ~83% Lower-Cost Custom EMG PCB",
       category: "Electronics",
-      date: "May 10, 2026",
+      date: "June 2026",
       readTime: "4 min read",
-      summary: "Hardware schematics and Bode plot analysis for 50 Hz power-line notch and muscle signal conditioning.",
-      content: `Capturing surface electromyography signals in typical urban laboratories is notorious for 50 Hz electromagnetic interference. Digital notch filters introduce phase distortion and computation latency on simple microcontrollers.
+      summary: "Lessons learned from heating Nitinol wire actuators in a bionic hand—and how fabricating the Nerve Link SMD sensor PCB slashed per-unit bio-signal sensor cost.",
+      content: `Building Iteration 1 of our EMG-Controlled Bionic Arm at COEP Tech taught two sharp hardware lessons almost immediately:
 
-A hardware Twin-T active notch filter with adjustable Q-factor combined with an instrumentation amplifier (AD620) yields superior signal-to-noise ratio (> 82 dB) before ADC digitization.
+1. Actuation Trade-Offs (SMA vs. Gear Motors): Thermally trained Nitinol (NiTi) Shape Memory Alloy wires actuate silently and compactly via Joule heating—especially after we replaced a wasteful linear series resistor with an LM2596 DC–DC buck converter. However, passive air cooling takes several seconds per cycle, making rapid continuous grasping sluggish. That bottleneck directly drove our Iteration 2 CAD redesign around compact palm-embedded gear motors.
 
-The total group delay across the 20 Hz - 450 Hz bio-signal band was measured under 2.2 ms, ensuring near-zero perceptual lag for prosthetic actuation.`,
-      tags: ["Electronics", "Analog", "Bio-Signals", "PCB"]
+2. Sensor Cost Bottleneck (Nerve Link): Commercial off-the-shelf surface EMG modules are far too expensive for multi-channel student and assistive robotics builds. After validating our breadboarded LM324 analog front-end, I laid out and fabricated a dedicated compact SMD PCB (Nerve link - it1) featuring dual plated onboard electrode rings, an external E1/E2/E3 header, onboard gain tuning, and dual-rail conditioning. Across multi-batch PCB fabrication and components, per-unit sensor cost dropped by ~83% while delivering crisp, real-time muscle contraction pulses on the Arduino Serial Plotter.`,
+      tags: ["Electronics", "PCB Design", "EMG", "Shape Memory Alloy"]
     }
   ],
 
@@ -1043,9 +1046,9 @@ The total group delay across the 20 Hz - 450 Hz bio-signal band was measured und
     education: [
       {
         institution: "COEP Technological University",
-        degree: "B.Tech — Manufacturing Engineering",
+        degree: "B.Tech — Manufacturing Science and Engineering",
         location: "Pune, India",
-        note: "Focus on precision manufacturing, structural mechanics, digital fabrication, and space hardware systems."
+        note: "Nov 2022 – Aug 2026 · Focus on precision manufacturing, structural mechanics, digital fabrication, and space hardware systems."
       }
     ],
     experience: [
@@ -1091,7 +1094,7 @@ The total group delay across the 20 Hz - 450 Hz bio-signal band was measured und
       },
       {
         category: "Software & Simulation",
-        items: ["MATLAB / Simulink", "SolidWorks", "Siemens NX", "Autodesk Inventor", "Onshape", "NX Nastran", "ROS 2", "Linux", "KiCad", "Arduino IDE"]
+        items: ["SolidWorks", "Siemens NX", "Onshape", "Autodesk Inventor", "Fusion", "Altair Inspire", "Altair SimSolid", "Ansys Workbench", "MATLAB / Simulink", "KiCad", "Linux", "Arduino IDE"]
       }
     ],
     hardware: [

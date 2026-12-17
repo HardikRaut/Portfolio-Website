@@ -115,8 +115,12 @@ export function renderResearch() {
 export function initResearchEvents() {
   document.querySelectorAll('.req-manuscript-btn').forEach(btn => {
     btn.addEventListener('click', () => {
-      const title = btn.dataset.title;
-      showToast(`Manuscript request noted. Connecting to preprint draft...`, 'success');
+      const config = store.getConfig();
+      const title = btn.dataset.title || 'Technical Manuscript';
+      const subject = encodeURIComponent(`Manuscript Request: ${title}`);
+      const body = encodeURIComponent(`Hi Hardik,\n\nI would like to request access to your technical manuscript:\n"${title}"\n\nBest regards,\n`);
+      showToast(`Opening email client to request manuscript from ${config.email}...`, 'info');
+      window.location.href = `mailto:${config.email}?subject=${subject}&body=${body}`;
     });
   });
 }

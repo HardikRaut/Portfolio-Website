@@ -24,7 +24,7 @@ export function renderAbout() {
               ${config.aboutBio}
             </p>
             <p style="font-size: 1.15rem; line-height: 1.8;">
-              I believe real engineering happens when theoretical simulation confronts physical hardware. Whether milling thin-walled aluminum chassis on a desktop CNC or testing microsecond plasma pulses at 10⁻⁶ mbar vacuum, building things with one's own hands teaches lessons no textbook contains.
+              I believe real engineering happens when theoretical models confront physical hardware. Whether 3D-printing sub-1U deployable spacecraft mechanisms, training Nitinol artificial muscles in a workshop furnace, or calibrating a closed-chain robotic arm with temporary ultrasonic sensors, building things with one's own hands teaches lessons no textbook contains.
             </p>
           </div>
 
