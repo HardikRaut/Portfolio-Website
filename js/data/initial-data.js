@@ -370,48 +370,92 @@ export const INITIAL_DATA = {
       title: "4-DOF Robotic Manipulator",
       projectNumber: "PROJECT 04",
       category: "Robotics",
-      subcategory: "Kinematics & Control",
+      subcategory: "Empirical Calibration & Data-Driven IK",
       year: "2025",
-      status: "Operational Prototype",
+      status: "Calibrated & Operational",
       statusType: "completed",
       featured: true,
       heroImage: "assets/images/robotic_manipulator.jpg",
-      shortDescription: "A self-developed four-degree-of-freedom robotic arm exploring mechanical design, kinematics, control and future AI-assisted manipulation.",
-      leadQuote: "Designing a high-rigidity open robotic platform from raw aluminum billets to closed-loop trajectory execution.",
-      overview: "Built from the ground up to explore robotic link kinematics, timing belt reduction stages, backlash reduction, and real-time inverse kinematics solvers running on microcontroller hardware.",
+      shortDescription: "A 3D-printed closed-chain 4-DOF parallelogram robotic arm calibrated without CAD geometry using temporary dual ultrasonic sensors, cubic polynomial surface fitting (0.44 cm RMSE), and a real-time Levenberg–Marquardt Jacobian IK solver running sensor-free at 50 Hz on a Raspberry Pi 4.",
+      leadQuote: "Instead of deriving fragile trigonometric kinematics from imperfect link dimensions, measure the real arm once, fit a smooth differentiable surface, invert it with its exact analytic Jacobian, and remove the sensors permanently.",
+      overview: "Closed-chain parallelogram robotic arms keep heavy drive motors near the base to cut distal inertia, but couple motor motions non-linearly. Rather than relying on idealized CAD equations that break under real fabrication tolerances, this project implements a five-stage empirical calibration and data-driven inverse kinematics pipeline: sweeping a 24-point grid with two temporary HC-SR04 ultrasonic sensors, median-filtering outliers, fitting cubic polynomial surfaces (0.44 cm RMSE), inverting them in real time via a damped analytic Jacobian solver, and deploying the 20 learned weights sensor-free at 50 Hz.",
       
       story: {
-        problem: "Commercial educational robot arms either use flexible plastic joints with excessive backlash or cost thousands of dollars, limiting real-time kinematic and vision experimentation.",
-        idea: "Design an all-metal, high-stiffness 4-DOF manipulator with balanced mass distribution, tensioned GT2 timing belts, high-resolution magnetic encoders, and embedded inverse kinematics.",
-        engineering: "Kinematic layout uses Denavit-Hartenberg parameterization with analytical inverse kinematics solved in real-time at 200 Hz on an onboard STM32/ESP32 controller. Each axis utilizes NEMA 17/23 steppers with TMC2209 silent microstepping drivers.",
-        design: "Structural links machined from 6061-T6 aluminum plates with pocketed webbing for optimal stiffness-to-weight ratio. Dual deep-groove ball bearings support every rotational pivot.",
-        building: "Milled on CNC machining center, assembled with precision shims, wired with flexible high-flex drag-chain cabling, and fitted with a parallel-jaw servo gripper.",
-        testing: "Tested for positional repeatability using dial test indicators (< 0.25 mm repeatability) and step-response damping across varied payload weights up to 600g.",
-        whatFailed: "Cantilevered shoulder joint experienced torsional flex under rapid acceleration when carrying full payload at maximum reach.",
-        whatChanged: "Added a secondary outboard bearing support bracket and widened the shoulder stance, increasing torsional stiffness by 340%.",
-        currentStatus: "Fully operational mechanical and firmware platform. Currently serving as workbench testbed for computer vision grasping experiments.",
-        whatsNext: "Integration of eye-in-hand depth sensor and ROS 2 MoveIt 2 trajectory planning nodes."
+        problem: `Closed-chain parallelogram linkages place both shoulder and elbow-equivalent motors near the stationary base to minimize tip inertia, but this closed loop couples the two drive motors non-linearly: actuating Motor X to extend reach also changes height Z, and actuating Motor Y to lift height also shifts reach X. Without exact link lengths, offset angles, and tight factory tolerances, textbook trigonometric forward-kinematics equations cannot be trusted numerically—preventing pure straight-line Cartesian motion.`,
+
+        idea: `<p>Stop trying to derive the kinematic map analytically from uncertain geometry; instead, <strong>measure the physical arm once and fit it</strong> using a five-stage pipeline:</p>
+        <ul>
+          <li><strong>Step 1 — Empirical Ground-Truth Acquisition:</strong> Temporarily mount two HC-SR04 ultrasonic sensors on the end-effector (front-facing toward a flat calibration wall, downward-facing toward the table) and sweep a 24-point boustrophedon (snake) motor grid inside a safe envelope.</li>
+          <li><strong>Step 2 — Multi-Sample Median Filtering:</strong> Record 7 consecutive sonar samples spaced 30 ms apart per point and take the median (50% breakdown point) to eliminate acoustic spike outliers.</li>
+          <li><strong>Step 3 — Forward Kinematic Surface Modeling:</strong> Fit two independent 3rd-order (cubic) bivariate polynomials (10 monomial terms each) via closed-form ordinary least squares, producing smooth, differentiable surfaces for reach and height.</li>
+          <li><strong>Step 4 — Exact Jacobian Inverse Kinematics:</strong> Compute the exact 2×2 analytic Jacobian directly from the polynomial derivatives and invert the map in real time using damped Newton–Raphson (Levenberg–Marquardt) iteration.</li>
+          <li><strong>Step 5 — Memorization & Sensor-Free Deployment:</strong> Freeze the 20 learned scalar weights into <code>calibration_model.json</code>, physically remove the temporary sonar sensors, and run real-time 50 Hz Cartesian teleoperation purely from the memorized model.</li>
+        </ul>`,
+
+        engineering: `<p>The control and estimation system is split cleanly across three nodes:</p>
+        <ul>
+          <li><strong>Arduino Uno (<code>/dev/ttyACM0</code>):</strong> Runs GRBL firmware to drive the X, Y, and Z stepper motors and execute repeatable limit-switch homing (<code>$H</code>, <code>G91 Z0.65</code>, <code>G92 X0 Y0 Z0</code>, <code>G90</code>).</li>
+          <li><strong>Arduino Nano (<code>/dev/ttyUSB0</code>):</strong> Interfaces with the two temporary HC-SR04 ultrasonic sensors during calibration—Front (<code>Trig D4 / Echo D2</code>) and Down (<code>Trig D5 / Echo D3</code>)—computing Cartesian coordinates via <code>X = D_home_wall − D_front</code> and <code>Z = D_down</code>.</li>
+          <li><strong>Raspberry Pi 4:</strong> Hosts automated data acquisition, closed-form least-squares polynomial fitting (<code>W = (ΦᵀΦ)⁻¹ΦᵀY</code>), and the real-time 50 Hz Levenberg–Marquardt IK solver, which converges to <code>‖e‖ &lt; 0.001 mm</code> in 3–5 iterations (under 0.2 ms).</li>
+        </ul>`,
+
+        design: `<p>The manipulator uses a 3D-printed closed-chain parallelogram linkage with base-mounted stepper motors and belt drives to keep the moving forearm light. For calibration, a removable 3D-printed sensor bracket mounts directly to the end-effector, aligning one HC-SR04 forward toward a flat reference wall and the second downward toward the base shelf. Once the 20 polynomial coefficients are stored in <code>calibration_model.json</code>, the entire sensor bracket is unbolted to reduce tip mass and remove live sensor noise.</p>
+        <figure class="chapter-media-frame" style="margin-top: 1.75rem;">
+          <div class="project-img-frame" style="cursor: zoom-in;" data-img-zoom="assets/images/Robotic Manipulator/calibration-sensor-unit.jpeg">
+            <img src="assets/images/Robotic Manipulator/calibration-sensor-unit.jpeg" alt="3D-printed 4-DOF parallelogram robotic arm with temporary dual HC-SR04 ultrasonic calibration sensor bracket mounted on the end-effector" loading="lazy" />
+          </div>
+          <figcaption style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); margin-top: 0.75rem;">
+            Calibration Sensor Unit — 3D-printed closed-chain parallelogram arm fitted with temporary front and downward HC-SR04 sonar sensors
+          </figcaption>
+        </figure>`,
+
+        building: `Fabricated the parallelogram linkage arms, belt pulleys, base assembly, and removable calibration sensor mount via 3D printing. Integrated base-mounted NEMA 17 stepper motors with timing belt drives, mechanical limit switches, an Arduino Uno with CNC shield running GRBL, a benchtop power supply, an Arduino Nano sensor bridge, and a Raspberry Pi 4 estimation engine.`,
+
+        testing: `<p>Executed the automated 24-point boustrophedon (snake) calibration sweep inside a cupboard enclosure using the flat inner wall and shelf as absolute sonar reference planes (home baselines <code>D_home_wall = 43.89 cm</code>, <code>D_home_ground = 19.67 cm</code>; safe envelope <code>q_X ∈ [0.0, 0.7]</code>).</p>
+        <ul>
+          <li><strong>Forward Surface Fit Accuracy:</strong> <code>RMSE = 0.44 cm</code> across all 24 measured calibration points.</li>
+          <li><strong>Real-Time IK Convergence:</strong> <code>‖e‖ &lt; 0.001 mm</code> in 3–5 iterations (<code>&lt; 0.2 ms</code>), running smoothly at <strong>50 Hz</strong> for joystick Cartesian teleoperation.</li>
+          <li><strong>Verified Pure Lateral Motion (<code>Z = 23.00 cm</code>, <code>X = 2.0–9.0 cm</code>):</strong> <code>0.00 cm</code> solver self-consistency height deviation across the trajectory (physically bounded by the <code>0.44 cm</code> surface fit RMSE).</li>
+          <li><strong>Verified Pure Vertical Motion (<code>X = 6.00 cm</code>, <code>Z = 18.0–26.0 cm</code>):</strong> <code>0.00 cm</code> solver self-consistency reach deviation, with non-monotonic Motor Y counter-adjustments confirming genuine non-linear kinematic decoupling rather than simple lookup interpolation.</li>
+        </ul>
+        <div class="chapter-videos-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 1.75rem;">
+          <figure style="margin: 0;">
+            <div class="project-video-frame" style="border-radius: var(--radius-md); overflow: hidden; background: #000; box-shadow: var(--shadow-md); border: var(--glass-border);">
+              <video controls preload="metadata" style="width: 100%; display: block; max-height: 400px; object-fit: contain; background: #000;">
+                <source src="assets/videos/Robotic Manipulator/cupboard-calibration-sweep.mp4" type="video/mp4">
+                Your browser does not support HTML5 video.
+              </video>
+            </div>
+            <figcaption style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); margin-top: 0.75rem;">
+              Empirical Calibration Sweep — Automated 24-point boustrophedon workspace scan inside the cupboard reference enclosure
+            </figcaption>
+          </figure>
+        </div>`,
+
+        whatFailed: `HC-SR04 40 kHz ultrasonic beams have a wide cone angle and occasionally reflected off cables, edges, or linkage hinges—producing wild distance spikes (e.g., 9 cm reported on a true 25 cm gap) that would bend a least-squares polynomial surface if left unfiltered. In addition, direct matrix inversion (J⁻¹) in plain Newton–Raphson becomes unstable near kinematic singularities where det(J) approaches zero.`,
+
+        whatChanged: `Added 7-sample multi-reading median filtering at every grid point (50% breakdown point, rejecting up to 3 arbitrary outlier echoes), switched to a boustrophedon (snake) sweep order to minimize backlash-inducing direction reversals, and added Levenberg–Marquardt Tikhonov damping (JᵀJ + λI)⁻¹Jᵀe for guaranteed numerical stability across the workspace.`,
+
+        currentStatus: `Calibrated, documented in an in-house technical manuscript ("Empirical Kinematic Calibration & Data-Driven Inverse Kinematics for Closed-Chain Parallelogram Manipulators"), and operational in sensor-free 50 Hz Cartesian teleoperation using the 20 memorized weights in calibration_model.json.`,
+
+        whatsNext: `Periodic re-validation with reattached sensors, dedicated end-effector/gripper integration, and applying the same acquire → filter → fit → invert → deploy calibration framework to other closed-chain and continuum mechanisms.`
       },
 
       specs: [
-        { label: "Degrees of Freedom", value: "4-DOF + 1 Gripper Axis" },
-        { label: "Reach", value: "480 mm maximum radius" },
-        { label: "Payload Capacity", value: "600 grams at full extension" },
-        { label: "Repeatability", value: "± 0.25 mm (measured)" },
-        { label: "Drive System", value: "GT2 Timing Belt + Planetary Reducers" },
-        { label: "Controller", value: "32-bit ARM Cortex-M4 (200 Hz loop)" }
+        { label: "Kinematics", value: "4-DOF Closed-Chain Parallelogram Linkage" },
+        { label: "Calibration Grid", value: "24-Point Snake Sweep + 7-Sample Median Filter" },
+        { label: "Surrogate Model", value: "3rd-Order Bivariate Polynomials (20 Weights)" },
+        { label: "Surface Fit RMSE", value: "0.44 cm across sampled workspace" },
+        { label: "IK Solver", value: "Analytic Jacobian + Levenberg–Marquardt (< 0.2 ms)" },
+        { label: "Runtime Control", value: "50 Hz Sensor-Free Cartesian Teleoperation" },
+        { label: "Hardware Stack", value: "Raspberry Pi 4 + Arduino Uno (GRBL) + Nano (2× HC-SR04)" }
       ],
 
       gallery: [
-        { url: "assets/images/robotic_manipulator.jpg", caption: "Assembled 4-DOF manipulator on optical test breadboard." }
+        { url: "assets/images/Robotic Manipulator/calibration-sensor-unit.jpeg", caption: "3D-printed 4-DOF parallelogram robotic arm with removable dual HC-SR04 ultrasonic calibration bracket." }
       ],
 
-      documents: [
-        { name: "Forward & Inverse Kinematics Derivation", type: "PDF Notes", size: "1.9 MB", filename: "4DOF_Kinematics_Math.pdf" },
-        { name: "3D CAD Solid Model Assembly", type: "STEP", size: "24.2 MB", filename: "Manipulator_4DOF_CAD.step" }
-      ],
-
-      tags: ["Robotics", "Kinematics", "CNC Machining", "Embedded Systems", "Motion Control"]
+      tags: ["Robotics", "Kinematic Calibration", "Inverse Kinematics", "GRBL", "Raspberry Pi"]
     },
 
     {
@@ -614,12 +658,32 @@ export const INITIAL_DATA = {
       {
         id: "pub-01",
         title: "Structural Optimization of a Rigid Boom Structure for a Patch Antenna for Satellite Applications",
-        venue: "Simcenter Technology Conference / Technical Manuscript",
+        venue: "Simcenter Technology Conference 2026 · Final-Year Undergraduate Thesis (6-Month Internship at Dhruva Space)",
         year: "2026",
         authors: "Hardik Raut, et al.",
-        status: "Conference Paper",
-        abstract: "Finite element modeling, modal analysis, and mass-optimization of an ultra-compact deployable rigid boom structure designed to support high-gain patch antennas on satellite platforms under launch vibration PSD profiles and space-environment loading.",
-        tags: ["Space Structures", "FEA", "Satellite Antennas", "Structural Optimization"]
+        status: "Conference Paper & B.Tech Thesis",
+        abstract: "Completed as my final-year undergraduate thesis during a six-month structural engineering internship at Dhruva Space. Covers finite element modeling, modal analysis, and mass optimization of a compact rigid boom structure supporting a patch antenna for satellite applications under launch vibration PSD profiles and space-environment loading.",
+        tags: ["Space Structures", "FEA", "Satellite Antennas", "Structural Optimization", "Dhruva Space"]
+      },
+      {
+        id: "pub-02",
+        title: "Empirical Kinematic Calibration & Data-Driven Inverse Kinematics for Closed-Chain Parallelogram Manipulators",
+        venue: "Independent In-House Technical Manuscript",
+        year: "2026",
+        authors: "Hardik Raut",
+        status: "In-House Technical Paper",
+        abstract: "An independent, purely in-house technical manuscript deriving from first principles a five-stage empirical calibration and data-driven inverse kinematics framework for closed-chain parallelogram robotic manipulators without CAD geometry. Uses temporary dual HC-SR04 ultrasonic sensors, 7-sample median filtering, cubic bivariate polynomial surface fitting (0.44 cm RMSE), and a damped Levenberg–Marquardt analytic Jacobian solver to enable sensor-free 50 Hz Cartesian control.",
+        tags: ["Robotics", "Kinematic Calibration", "Inverse Kinematics", "Least Squares", "In-House Research"]
+      },
+      {
+        id: "pub-03",
+        title: "Retractable Boom Deployment System",
+        venue: "Independent In-House Technical Manuscript",
+        year: "2025",
+        authors: "Hardik Raut",
+        status: "In-House Technical Paper",
+        abstract: "An independent, purely in-house technical manuscript documenting the mechanical design, kinematic synchronization, and benchtop validation of a compact sub-1U (94 × 94 × 41.5 mm) pull-type retractable CubeSat boom deployer. Introduces a 2:1 geared dual-spindle freewheel clutch mechanism with tension-driven ribbon actuation for controlled, reversible 1-metre deployment and retraction with passive overspeed protection and blossoming suppression.",
+        tags: ["Space Mechanisms", "Deployable Structures", "CubeSat", "Freewheel Clutch", "In-House Research"]
       }
     ],
     patents: [
