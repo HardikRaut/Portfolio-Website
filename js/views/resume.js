@@ -43,7 +43,8 @@ export function renderResume() {
             <div style="text-align: right; font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-secondary); line-height: 1.5;">
               <div>${config.email}</div>
               <div>${config.location}</div>
-              <div>linkedin.com/in/hardik-raut-09164936b</div>
+              <div><a href="${config.linkedin}" target="_blank" rel="noopener noreferrer" style="color: inherit;">linkedin.com/in/hardik-raut-09164936b</a></div>
+              <div><a href="https://hardikraut.github.io/Portfolio-Website/#/" target="_blank" rel="noopener noreferrer" style="color: var(--accent);">https://hardikraut.github.io/Portfolio-Website/#/</a></div>
             </div>
           </header>
 

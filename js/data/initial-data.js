@@ -14,7 +14,7 @@ export const INITIAL_DATA = {
     aboutBio: "My formal background is in manufacturing engineering, but the problems I am interested in rarely belong to a single discipline. I move between mechanical design, simulation, electronics, robotics, manufacturing and space systems depending on what needs to be built. Rather than specializing in narrow boundaries, I focus on the end-to-end cycle: understanding the underlying physics, designing mechanisms in CAD, machining and fabricating prototypes, writing embedded firmware, and setting up experimental test rigs to measure what actually happens.",
     email: "hardikrautworkspace08@gmail.com",
     linkedin: "https://www.linkedin.com/in/hardik-raut-09164936b",
-    location: "Pune, India",
+    location: "Nagpur, India",
     currentlyBuilding: "Experimental propulsion systems and compact spacecraft mechanisms.",
     currentlyBuildingDate: "December 2026",
     currentlyThinking: [
@@ -39,7 +39,7 @@ export const INITIAL_DATA = {
       projectNumber: "PROJECT 01",
       category: "Space Systems",
       subcategory: "Deployable Mechanisms",
-      year: "2026",
+      year: "2025",
       status: "Operational Prototype",
       statusType: "active",
       featured: true,
@@ -162,7 +162,7 @@ export const INITIAL_DATA = {
       projectNumber: "PROJECT 02",
       category: "Space Systems",
       subcategory: "Propulsion",
-      year: "2026",
+      year: "2025",
       status: "Ground Electrolyzer Tested · Patent Granted",
       statusType: "active",
       featured: true,
@@ -371,7 +371,7 @@ export const INITIAL_DATA = {
       projectNumber: "PROJECT 04",
       category: "Robotics",
       subcategory: "Empirical Calibration & Data-Driven IK",
-      year: "2025",
+      year: "2026",
       status: "Calibrated & Operational",
       statusType: "completed",
       featured: true,
@@ -868,7 +868,7 @@ export const INITIAL_DATA = {
         year: "2026",
         authors: "Hardik Raut, et al.",
         status: "Conference Paper & B.Tech Thesis",
-        abstract: "Completed as my final-year undergraduate thesis during a six-month structural engineering internship at Dhruva Space. Covers finite element modeling, modal analysis, and mass optimization of a compact rigid boom structure supporting a patch antenna for satellite applications under launch vibration PSD profiles and space-environment loading.",
+        abstract: "Completed as my final-year undergraduate thesis during a six-month mechanical engineering internship at Dhruva Space. Covers finite element modeling, modal analysis, and mass optimization of a compact rigid boom structure supporting a patch antenna for satellite applications under launch vibration PSD profiles and space-environment loading.",
         tags: ["Space Structures", "FEA", "Satellite Antennas", "Structural Optimization", "Dhruva Space"]
       },
       {
@@ -1054,7 +1054,7 @@ On the ground, I built a membrane-free 3D-printed multi-cell electrolyzer (switc
     experience: [
       {
         company: "Dhruva Space",
-        role: "Structural Engineering Intern",
+        role: "Mechanical Engineering Intern",
         type: "Internship",
         responsibilities: [
           "Structural engineering and mechanical CAD for aerospace structures",

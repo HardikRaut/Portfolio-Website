@@ -29,10 +29,10 @@ export function renderAbout() {
           </div>
 
           <div class="hero-image-wrapper">
-            <img src="assets/images/workbench.jpg" alt="Prototyping workbench scene with sketches, calipers, and electronics" loading="eager" />
+            <img src="assets/images/workbench.jpg" alt="Hardik's prototyping workbench with Ender 3 3D printer, CAD workstation, soldering station, and 3D-printed aerospace models" loading="eager" />
             <div class="hero-image-caption">
               <span>WORKBENCH PROTOTYPING DESK</span>
-              <span>PUNE, INDIA</span>
+              <span>${config.location.toUpperCase()}</span>
             </div>
           </div>
         </div>
